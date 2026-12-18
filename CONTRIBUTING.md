@@ -120,14 +120,14 @@ emergency, add `--no-verify` to your `git commit` or `git push` command.
 
 ## Branch and pull request workflow
 
-This repository uses a rebase-based model with two long-lived branches. `development` collects reviewed changes; `main` holds the published documentation.
+This repository uses a linear model with two long-lived branches. `development` collects reviewed changes; `main` holds the published documentation. Both branches share the same commits: `main` only moves forward to commits that are already on `development`.
 
 1. Create a short-lived, focused branch off `development`. Use a descriptive prefix, for example `docs/document-shortcodes` or `fix/broken-installation-links`.
 2. Make your changes and ensure the linters pass.
 3. Open a pull request targeting `development`. Keep it focused on one topic.
 4. Netlify builds a deploy preview for every pull request. Check that your pages render correctly there before requesting review.
 
-Only a promotion pull request from `development` targets `main`. Keep history linear; avoid merge commits. Rebase on `development` if your branch falls behind. The site's "Improve this page on GitHub" links open files on `development`.
+Maintainers promote `development` to `main` with `npm run promote`. It pushes `development` to `main` as a fast-forward and never force-pushes; use `npm run promote -- --dry-run` to see what it would do. Do not use GitHub's "Rebase and merge" for promotions: it creates new commits on `main`, and `development` then needs a force-push to match `main` again. Keep history linear; avoid merge commits. Rebase on `development` if your branch falls behind. The site's "Improve this page on GitHub" links open files on `development`.
 
 ## Commit messages
 

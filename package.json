@@ -36,6 +36,7 @@
     "search:index": "pagefind --site public",
     "search:serve": "pagefind --site public --serve",
     "build:preview": "node scripts/build.ts",
+    "promote": "node scripts/promote.ts",
     "test:build": "node --test scripts/build.test.ts"
   },
   "cspell": {
