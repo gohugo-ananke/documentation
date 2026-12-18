@@ -64,10 +64,10 @@ A commit on `main` and a published stable release are different until the releas
 For this test release:
 
 1. Complete the theme and documentation checks on `rework/header`, then merge both reviewed branches into their own `development` branches using the linear merge policy.
-2. Promote the theme to `main` and publish its stable release. Record the actual tag; do not guess the next version.
+2. Promote the theme to `main` with `npm run promote` and publish its stable release with `npm run release`. Record the actual tag; do not guess the next version.
 3. Before promoting the documentation to `main`, build it with `npm run build`, passing `--expect-theme-version` and that tag. This stops the build if Go still resolves the previous release. Wait for the module version to become available and retry when necessary.
 4. Review the resulting pages, navigation, legacy URL redirects, search, and mobile layouts. Confirm the theme and Hugo versions printed in the build log.
-5. Promote the documentation to `main` only after the theme release is available. Push the promoted `main` branch to start the GitHub Pages production build with the stable build command. Netlify production publishes only the redirects to GitHub Pages.
+5. Promote the documentation to `main` only after the theme release is available. Run `npm run promote` in the documentation repository. It pushes `development` to `main` as a fast-forward, which starts the GitHub Pages production build with the stable build command. Netlify production publishes only the redirects to GitHub Pages.
 
 Merge timing alone does not prove that a release is available or that documentation has been deployed. A documentation build started before the theme tag exists can still resolve the previous stable release. The development environment remains useful for testing uncommitted changes, but it does not establish production behaviour.
 
