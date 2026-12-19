@@ -13,9 +13,6 @@ node_modules
 # OS-specific files
 .DS_Store
 Thumbs.db
-# Local Netlify folder
-.netlify/*
-!.netlify/state.json
 
 # wireit
 .wireit

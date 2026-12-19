@@ -55,11 +55,9 @@ Preview builds default to `development`; `ANANKE_THEME_REF` supplies an alternat
 
 Both build modes use a temporary source tree and force production configuration. They run Hugo and Pagefind, then remove the temporary tree. The source repository's `go.mod` and `go.sum` remain unchanged. Use a normal `hugo` command if you specifically want to test the revision pinned in those files.
 
-GitHub Pages is the only production documentation host, at `https://gohugo-ananke.github.io/documentation/`. Pushes to `main` or manual dispatch of the GitHub Pages workflow build and publish the site. Build commands alone do not publish anything. Netlify production serves permanent redirects to the matching GitHub Pages paths; Netlify deploy previews and branch deploys still build review sites, with indexing disabled by an HTTP header. See the [build and deploy settings](https://github.com/gohugo-ananke/documentation#build-and-deploy-selection) for the configuration.
+GitHub Pages is the only production documentation host, at `https://gohugo-ananke.github.io/documentation/`. Pushes to `main` or manual dispatch of the GitHub Pages workflow build and publish the site. Build commands alone do not publish anything.
 
-The retired demos at `ananke-theme.netlify.app` and `ananke-theme-submodule.netlify.app` also redirect to GitHub Pages. Their rules live in `static/_redirects` in the `template-hugo-mod` and `template-git-submod` repositories. Hugo copies these files into the published output. Each rule matches only its original Netlify hostname, so template users' sites and deploy previews are unaffected. Redirects preserve paths and query parameters; old sample pages without an equivalent documentation path can return 404 at the destination.
-
-To update a retired demo without rebuilding its sample content, copy its `static/_redirects` file into an otherwise empty temporary directory, and deploy that directory with `netlify deploy --prod --no-build --dir <directory> --site <site-id>`. Check the site ID against the intended Netlify project before publishing. After deployment, check the HTTP status and `Location` header for the homepage, a nested path, and a URL with query parameters. The expected result is HTTP 301 to `https://gohugo-ananke.github.io/documentation/` with the original path and query.
+The earlier Netlify hosts are retired and their projects are deleted: the documentation at `ananke-documentation.netlify.app`, and the demos at `ananke-theme.netlify.app` and `ananke-theme-submodule.netlify.app`. They no longer redirect to GitHub Pages.
 
 ## Release and publication order
 
@@ -71,7 +69,7 @@ For this test release:
 2. Promote the theme to `main` with `npm run promote` and publish its stable release with `npm run release`. Record the actual tag; do not guess the next version.
 3. Before promoting the documentation to `main`, build it with `npm run build`, passing `--expect-theme-version` and that tag. This stops the build if Go still resolves the previous release. Wait for the module version to become available and retry when necessary.
 4. Review the resulting pages, navigation, legacy URL redirects, search, and mobile layouts. Confirm the theme and Hugo versions printed in the build log.
-5. Promote the documentation to `main` only after the theme release is available. Run `npm run promote` in the documentation repository. It pushes `development` to `main` as a fast-forward, which starts the GitHub Pages production build with the stable build command. Netlify production publishes only the redirects to GitHub Pages.
+5. Promote the documentation to `main` only after the theme release is available. Run `npm run promote` in the documentation repository. It pushes `development` to `main` as a fast-forward, which starts the GitHub Pages production build with the stable build command.
 
 Merge timing alone does not prove that a release is available or that documentation has been deployed. A documentation build started before the theme tag exists can still resolve the previous stable release. The development environment remains useful for testing uncommitted changes, but it does not establish production behaviour.
 

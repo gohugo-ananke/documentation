@@ -57,7 +57,7 @@ Settings tables use labelled, stacked rows on mobile and keep their columns on d
 
 ## Prerequisites
 
-* **Hugo** — use the standard binary, currently v0.170.1 in [`netlify.toml`](netlify.toml) and the GitHub Pages workflow. The theme continues to support Hugo v0.160.0 or later. Check the installed version with `hugo version`.
+* **Hugo** — use the standard binary, currently v0.170.1 in the [GitHub Pages workflow](.github/workflows/deploy-prod.yaml). The theme continues to support Hugo v0.160.0 or later. Check the installed version with `hugo version`.
 * **Go** — required by Hugo Modules to resolve the theme dependency.
 * **Node.js 22.18 or later** — required for the shared development launcher and npm tools.
 
@@ -125,8 +125,6 @@ npm run build:preview -- --theme-ref main --destination /tmp/ananke-main-preview
 
 Slash-containing branch names are resolved to a commit before querying Go. Production ignores `ANANKE_THEME_REF` and rejects `--theme-ref`; use a preview for unreleased work. GitHub Pages is the only production documentation host and runs the stable production command on pushes to `main` or manual workflow dispatch. The build script builds and indexes the site; it does not publish it.
 
-Netlify production publishes only `netlify/redirects/`, which permanently redirects each old URL to its matching path under `https://gohugo-ananke.github.io/documentation/`. It does not build a second documentation site. Netlify deploy previews and branch deploys override the publish directory with `public/`, use the preview build command and their preview URL, and include the Pagefind search assets. The production redirect file is outside the Hugo source and is not included in these previews or GitHub Pages builds. Netlify sends `X-Robots-Tag: noindex` for preview content.
-
 To preview a complete build with search:
 
 ```bash
@@ -146,9 +144,6 @@ node --test scripts/dev.test.ts
 The tests use temporary fixtures and substitute commands. See [the release and publication guide](content/help/development.md#release-and-publication-order) for release ordering and follow-up checks.
 
 `pagefind.yml` limits indexing to the page's main content and excludes code-block controls, heading links, and line numbers. Code examples remain searchable. The navigation uses Pagefind's searchbox component. Its browser assets load on all pages; the index is loaded when readers interact with search. Navigation, including search, is outside the indexed content.
-
-See [`netlify.toml`](netlify.toml) for the per-context build commands (production, deploy preview,
-branch deploy).
 
 ## Documentation sitemap
 
