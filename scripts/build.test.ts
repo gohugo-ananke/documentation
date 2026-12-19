@@ -53,7 +53,6 @@ function fixture() {
       "if(process.env.TEST_MISSING_BRANCH)process.exit(2);console.log('0123456789012345678901234567890123456789\\trefs/heads/rework/header');",
     ],
     ["hugo", "if(args[0]==='version')console.log('hugo v0.170.1');"],
-    ["netlify", ""],
   ] as const) {
     const path = join(root, "bin", name);
     writeFileSync(path, `#!/usr/bin/env node\n${recorder}\n${body}\n`);
@@ -126,13 +125,12 @@ test("production selects latest and clears inherited local replacements without 
   assert.notEqual(build.cwd, f.root);
   assert.equal(existsSync(build.cwd), false, "temporary source is removed");
   assert.ok(r.calls.some((c) => c.tool === "pagefind"));
-  assert.ok(!r.calls.some((c) => c.tool === "netlify"));
 });
 
-test("preview resolves slash-containing branch names to a commit and uses the preview URL", () => {
+test("preview resolves slash-containing branch names to a commit and uses the base URL", () => {
   const f = fixture();
   const r = f.run(["--theme-ref", "rework/header"], {
-    DEPLOY_PRIME_URL: "https://preview.example.org/",
+    HUGO_BASE_URL: "https://preview.example.org/",
   });
   assert.equal(r.status, 0, r.stderr);
   assert.ok(
@@ -184,7 +182,7 @@ test("a release version mismatch prevents building", () => {
   ]);
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /Expected v2.21.0, but resolved v2.20.0/);
-  assert.ok(!r.calls.some((c) => c.tool === "hugo" || c.tool === "netlify"));
+  assert.ok(!r.calls.some((c) => c.tool === "hugo"));
 });
 
 test("production rejects prereleases and explicit preview refs", () => {
@@ -208,7 +206,7 @@ test("an unavailable preview branch fails without selecting a different theme", 
   });
   assert.notEqual(r.status, 0);
   assert.ok(!r.calls.some((c) => c.tool === "go" && c.args[0] === "get"));
-  assert.ok(!r.calls.some((c) => c.tool === "hugo" || c.tool === "netlify"));
+  assert.ok(!r.calls.some((c) => c.tool === "hugo"));
 });
 
 test("preview accepts an environment-selected revision but rejects an empty explicit ref", () => {

@@ -125,7 +125,7 @@ This repository uses a linear model with two long-lived branches. `development` 
 1. Create a short-lived, focused branch off `development`. Use a descriptive prefix, for example `docs/document-shortcodes` or `fix/broken-installation-links`.
 2. Make your changes and ensure the linters pass.
 3. Open a pull request targeting `development`. Keep it focused on one topic.
-4. Netlify builds a deploy preview for every pull request. Check that your pages render correctly there before requesting review.
+4. Build the site locally with `npm run dev` or `npm run build:preview`, and check that your pages render correctly before requesting review.
 
 Maintainers promote `development` to `main` with `npm run promote`. It pushes `development` to `main` as a fast-forward and never force-pushes. This repository has no CI on `development`, so the script runs with `--allow-no-checks`: it still stops for checks that are running or failed; use `npm run promote -- --dry-run` to see what it would do. Do not use GitHub's "Rebase and merge" for promotions: it creates new commits on `main`, and `development` then needs a force-push to match `main` again. Keep history linear; avoid merge commits. Rebase on `development` if your branch falls behind. The site's "Improve this page on GitHub" links open files on `development`.
 

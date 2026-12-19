@@ -137,7 +137,6 @@ function main(): void {
     ];
     const baseURL =
       values.baseURL ||
-      (values.production ? undefined : process.env["DEPLOY_PRIME_URL"]) ||
       process.env["HUGO_BASE_URL"];
     if (baseURL) args.push("--baseURL", baseURL);
     if (values.buildFuture) args.push("--buildFuture");

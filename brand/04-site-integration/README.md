@@ -8,7 +8,7 @@ The B1 + Anton logo is now applied in the local documentation source. This work 
 - `static/favicon.ico`: 16, 32, and 48 px fallback favicon.
 - `static/icons/`: small-cut SVG favicons for light and dark browser preferences, PNG favicon alternatives, and the 180 px touch icon.
 - `config/_default/params.toml`: the header logo, branded background class, fallback favicon, and default social image.
-- `config/_default/hugo.toml`: the production base URL uses the live address documented in the repository README, so social metadata has absolute URLs. Netlify preview builds still override this through their existing command.
+- `config/_default/hugo.toml`: the production base URL uses the live address documented in the repository README, so social metadata has absolute URLs. Preview builds can override it with `--baseURL` or `HUGO_BASE_URL`.
 - `layouts/_partials/site-favicon.html`: icon links, browser colour preferences, and theme colour. No PWA manifest or installation behaviour was added.
 - `layouts/_partials/site-footer.html`: logo, original copyright wording, and social links.
 - `assets/ananke/css/docs-theme.css`: logo sizing and the existing ink token for header/footer backgrounds.
