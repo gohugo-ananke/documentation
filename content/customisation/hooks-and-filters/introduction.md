@@ -311,7 +311,7 @@ names used in the conceptual examples earlier on this page (such as `before-cont
 
 ## List the hooks of your site
 
-{{< since "2.24.2" >}}
+{{< since "2.25.0" >}}
 
 To see which hooks run on your site, set the verbosity to `debug`:
 
