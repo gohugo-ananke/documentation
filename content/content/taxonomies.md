@@ -49,8 +49,7 @@ For each taxonomy Hugo generates two kinds of page:
 * a **list page** for each individual term — for example `/tags/hugo/` lists
   every page tagged `hugo`.
 
-Ananke renders these with its `terms` and `taxonomy` templates, so they are
-styled like the rest of the site without extra setup.
+Ananke renders the terms page with `taxonomy.html` and the page of one term with `list.html`, so they are styled like the rest of the site without extra setup. See the [Layout map](/customisation/layout-map/#which-template-renders-which-page).
 
 ## Where taxonomy links appear
 

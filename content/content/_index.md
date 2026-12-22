@@ -12,5 +12,6 @@ The pages in this section explain how to write pages and posts for an Ananke sit
 * **Create posts and pages:** read [Content types and archetypes](/content/content-types/).
 * **Add images to pages and link previews:** read [Images](/content/images/).
 * **Control summaries, "read more" links, and reading time:** read [Summaries and reading time](/content/summaries-and-reading-time/) and [Authors and read more links](/content/general/).
+* **Show a table of contents:** read [Table of contents](/content/table-of-contents/).
 * **Group content with tags and categories:** read [Taxonomies](/content/taxonomies/).
 * **Add a contact form, an edit link, or a version badge:** read [Shortcodes](/content/shortcodes/).

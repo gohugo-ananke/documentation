@@ -76,5 +76,13 @@ After updating the theme:
 * re-apply any upstream improvements you want;
 * delete overrides you no longer need so you get the theme's version back.
 
-For the authoritative reference, see Hugo's
-[template lookup order](https://gohugo.io/templates/lookup-order/).
+## Partials and page templates
+
+A partial has one fixed name, so only the path matters: your project wins over the theme. Page templates such as `single.html` and `list.html` follow more rules, because Hugo selects the most specific template for each page. It compares, in this order of importance, the `layout` value in front matter, the page kind, and the standard names `single` and `list`; the output format, language, and folder of the template also count.
+
+Hugo v0.146.0 introduced the current template system. Check these points when you follow an older guide:
+
+* Partials are in `layouts/_partials/` and shortcodes in `layouts/_shortcodes/`. The older names are `layouts/partials/` and `layouts/shortcodes/`.
+* The folder `layouts/_default/` is no longer necessary. Its files are directly in `layouts/`.
+
+To find the template that renders a page, see the [Layout map](/customisation/layout-map/). For the authoritative reference, see Hugo's [template lookup order](https://gohugo.io/templates/lookup-order/).
