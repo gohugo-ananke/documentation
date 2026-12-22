@@ -37,6 +37,7 @@
     "dev": "node scripts/dev.ts",
     "contributors:merge": "node ./scripts/merge-all-contributors.mjs",
     "lint:links": "lychee --config lychee.toml http://localhost:1313",
+    "lint:links:offline": "node scripts/check-links.ts",
     "lint:markdown": "markdownlint-cli2 content/**/*.{md,mdx}",
     "lint:markdown:fix": "markdownlint-cli2 --fix content/**/*.{md,mdx}",
     "server": "wireit",

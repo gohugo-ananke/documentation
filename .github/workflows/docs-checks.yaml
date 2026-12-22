@@ -1,0 +1,79 @@
+name: Documentation checks
+on:
+  pull_request:
+  push:
+    branches:
+      - development
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: docs-checks-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  markdown:
+    name: Markdown
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        with:
+          node-version: 24
+      - name: Install Node.js dependencies
+        run: npm ci
+      - name: Lint Markdown
+        run: npm run lint:markdown
+  links:
+    name: Internal links
+    runs-on: ubuntu-latest
+    env:
+      GO_VERSION: 1.26.1
+      # Keep the Hugo version equal to deploy-prod.yaml.
+      HUGO_VERSION: 0.170.1
+      LYCHEE_VERSION: 0.24.2
+      LYCHEE_SHA256: 1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Setup Go
+        uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: false
+      - name: Setup Node.js
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        with:
+          node-version: 24
+      - name: Install Hugo and lychee
+        run: |
+          mkdir -p "${HOME}/.local/bin"
+          cd "${RUNNER_TEMP}"
+          hugo="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          release="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
+          curl -fsSLO "${release}/${hugo}"
+          curl -fsSL "${release}/hugo_${HUGO_VERSION}_checksums.txt" | grep " ${hugo}\$" | sha256sum -c -
+          tar -C "${HOME}/.local/bin" -xf "${hugo}" hugo
+          lychee="lychee-x86_64-unknown-linux-gnu.tar.gz"
+          curl -fsSLO "https://github.com/lycheeverse/lychee/releases/download/lychee-v${LYCHEE_VERSION}/${lychee}"
+          echo "${LYCHEE_SHA256}  ${lychee}" | sha256sum -c -
+          tar -xf "${lychee}"
+          find . -name lychee -type f -exec install -m 755 {} "${HOME}/.local/bin/lychee" \;
+          echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
+      - name: Verify installations
+        run: |
+          go version
+          hugo version
+          lychee --version
+      - name: Install Node.js dependencies
+        run: npm ci
+      - name: Check internal links
+        run: npm run lint:links:offline

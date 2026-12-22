@@ -161,7 +161,8 @@ Quick checks before pushing:
 ```bash
 npm install            # first time only
 npm run lint:markdown  # markdownlint
-npm run lint:links     # lychee (run `hugo server` first; checks http://localhost:1313)
+npm run lint:links:offline  # build the site and check internal links with lychee
+npm run lint:links     # lychee, also external links (run `hugo server` first)
 ```
 
 ## License
