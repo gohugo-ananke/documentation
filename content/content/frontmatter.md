@@ -34,7 +34,7 @@ Hugo reads these keys itself; the table says how Ananke uses them. Hugo's [front
 | `featured_image_class` | String | `"cover bg-center"` | Classes of the header with an image, on single pages. |
 | `cover_dimming_class` | String | `"bg-black-60"` | The overlay on the header image, on single pages. |
 | `omit_header_text` | Boolean | `false` | Hides the title and description in a header with an image, on single pages. |
-| `toc` | Boolean | `false` | Shows Hugo's table of contents next to the content of a single page. |
+| `toc` | Boolean | `false` | Shows Hugo's table of contents next to the content of a single page. Pages with `type = "page"`, and pages in `content/page/`, show it from Ananke v2.25.0. |
 | `disable_share` | Boolean | None | `true` hides the share links. `false` shows them, also when the site configuration hides them. Before v2.25.0, `false` also hid them. |
 | `private` | Boolean | `false` | Sets `noindex, nofollow` for this page. See [SEO](/configuration/seo/#content-indexing). |
 | `canonicalUrl` | String | The page's own address | The canonical address, for content first published elsewhere. |
