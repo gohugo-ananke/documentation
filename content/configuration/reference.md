@@ -164,7 +164,7 @@ These options are under `[params.ananke.hooks]`. See [Hooks and filters](/custom
 
 | Option | Type | Default | Set in | Description |
 | --- | --- | --- | --- | --- |
-| `verbosity` | String | `"error"` | Site | Hook messages in the build log: `debug`, `info`, `warning`, or `error`. |
+| `verbosity` | String | `"error"` | Site | Hook messages in the build log: `debug`, `info`, `warning`, or `error`. `debug` also prints a [list of all hooks](/customisation/hooks-and-filters/introduction/#list-the-hooks-of-your-site) at the end of the build. |
 | `disable_messages` | List of strings | None | Site | Message groups to suppress. `unused_hooks` hides the notice about hooks without a partial. |
 
 ## Comments
