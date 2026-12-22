@@ -8,6 +8,8 @@ This repository holds **only** the documentation site. Changes to the theme itse
 partials, assets, i18n) belong in the
 [theme repository](https://github.com/gohugo-ananke/ananke).
 
+The [theme's contributing guide](https://github.com/gohugo-ananke/ananke/blob/main/CONTRIBUTING.md) is the source for the conventions that both repositories share: branch names, Conventional Commits, linear history, and [when a theme change needs documentation](https://github.com/gohugo-ananke/ananke/blob/main/CONTRIBUTING.md#documentation-obligations). This guide adds only what is specific to the documentation.
+
 * [Ways to contribute](#ways-to-contribute)
 * [Setting up](#setting-up)
 * [Writing style guide](#writing-style-guide)
@@ -31,7 +33,14 @@ theme rather than the docs.
 
 ## Setting up
 
-Keep the theme and documentation repositories next to each other. With Node.js 22.18 or later, install the documentation dependencies and start the shared preview:
+You need:
+
+* **Hugo**, the standard binary. The site needs v0.161.0 or later, set in [`module.toml`](config/_default/module.toml). The published site uses the version in the [GitHub Pages workflow](.github/workflows/deploy-prod.yaml). You do not need the extended edition; Hugo v0.170.0 removed it.
+* **Go**, which Hugo uses to download the theme module.
+* **Node.js** 22.18 or later, with npm.
+* **[lychee](https://github.com/lycheeverse/lychee)**, only to check links.
+
+Keep the theme and documentation repositories next to each other. Install the documentation dependencies and start the shared preview:
 
 ```bash
 cd documentation
@@ -87,6 +96,8 @@ Each page serves one reader need. Choose the document type first, then use its s
   1. The question that the page answers.
   2. How the parts fit together, and the trade-offs.
   3. Links to the tasks and the reference material.
+
+To select the folder for a new page, see [Where to put a new page](https://gohugo-ananke.github.io/documentation/help/contributing/#where-to-put-a-new-page).
 
 Do not repeat a fact on several pages. Give each fact one owner page and link to it. If a page starts to serve two reader needs, split it, keep the old address for the main part, and keep its important fragment links working.
 
