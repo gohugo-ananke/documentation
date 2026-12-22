@@ -105,18 +105,17 @@ since: "2.17.0"    # optional; the theme release the feature landed in
 
 Markdown is linted with
 [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2) using the rules in
-[`.markdownlint.jsonc`](.markdownlint.jsonc), plus several custom rules (relative-link validation,
-generic-link-text prohibition, British spelling via cspell). Links are checked with
-[lychee](https://github.com/lycheeverse/lychee).
+[`.markdownlint.jsonc`](.markdownlint.jsonc). Links are checked with
+[lychee](https://github.com/lycheeverse/lychee). `package.json` also contains a [CSpell](https://cspell.org/) configuration for British English, which editor extensions can use; no npm script runs it.
 
 ```bash
 npm run lint:markdown       # check Markdown
 npm run lint:markdown:fix   # auto-fix what can be fixed
-npm run lint:links          # check links (start `hugo server` first)
+npm run lint:links:offline  # build the site, then check internal links and fragments
+npm run lint:links          # check links, also external ones (start `hugo server` first)
 ```
 
-A git pre-commit hook runs `lint-staged` on staged Markdown automatically. To bypass hooks in an
-emergency, add `--no-verify` to your `git commit` or `git push` command.
+The workflow [Documentation checks](.github/workflows/docs-checks.yaml) runs `lint:markdown` and `lint:links:offline` on each pull request and on each push to `development`. It does not check external links, because another site can fail for reasons that your change did not cause. This repository has no Git hooks, so run the checks before you push.
 
 ## Branch and pull request workflow
 
@@ -127,7 +126,7 @@ This repository uses a linear model with two long-lived branches. `development` 
 3. Open a pull request targeting `development`. Keep it focused on one topic.
 4. Build the site locally with `npm run dev` or `npm run build:preview`, and check that your pages render correctly before requesting review.
 
-Maintainers promote `development` to `main` with `npm run promote`. It pushes `development` to `main` as a fast-forward and never force-pushes. This repository has no CI on `development`, so the script runs with `--allow-no-checks`: it still stops for checks that are running or failed; use `npm run promote -- --dry-run` to see what it would do. Do not use GitHub's "Rebase and merge" for promotions: it creates new commits on `main`, and `development` then needs a force-push to match `main` again. Keep history linear; avoid merge commits. Rebase on `development` if your branch falls behind. The site's "Improve this page on GitHub" links open files on `development`.
+Maintainers promote `development` to `main` with `npm run promote`. It pushes `development` to `main` as a fast-forward and never force-pushes. The script runs with `--allow-no-checks`, so it accepts a commit without checks, but it stops for checks that are running or failed; use `npm run promote -- --dry-run` to see what it would do. Do not use GitHub's "Rebase and merge" for promotions: it creates new commits on `main`, and `development` then needs a force-push to match `main` again. Keep history linear; avoid merge commits. Rebase on `development` if your branch falls behind. The site's "Improve this page on GitHub" links open files on `development`.
 
 ## Commit messages
 

@@ -1,0 +1,7 @@
+# Offline check of the built site: internal links, assets, and fragments.
+# scripts/check-links.ts supplies the paths. External links are not checked;
+# use `npm run lint:links` for those.
+offline = true
+no_progress = true
+include_fragments = "anchor-only"
+index_files = ["index.html"]
