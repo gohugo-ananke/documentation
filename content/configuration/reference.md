@@ -92,6 +92,7 @@ These options are directly under `[params]`, not under `[params.ananke]`. Each v
 | Option | Type | Default | Set in | Description |
 | --- | --- | --- | --- | --- |
 | `background_color_class` | String | `"bg-black"` | Site | Background of the header without an image, the footer, and submenus. |
+| `header_text_color` | String | Depends on the header | Site, page | Text colour of the title and the description in the header. The theme uses `light-silver` for the title and `white-80` for the description, or `white-90` for the title on an image. The site value does not apply to headers with an image. From Ananke v2.25.0. See [Header text colour](/customisation/colours/#header-text-colour). |
 | `body_classes` | String | `"avenir bg-near-white"` | Site, page | Classes on the `body` element. |
 | `text_color` | String | `"mid-gray"` | Site, page | Text colour of the main content and of cards. |
 | `post_content_classes` | String | `"serif"` | Site, page | Classes on the content of a single page. |

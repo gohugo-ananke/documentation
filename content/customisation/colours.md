@@ -30,6 +30,34 @@ background_color_class = "bg-blue"
 
 See [Page headers → fallback](/customisation/hero-section/#choose-the-fallback-colour).
 
+## Header text colour
+
+{{< since "2.25.0" >}}
+
+`header_text_color` sets the colour of the title and the description in the header. Use it when the default light text is hard to read on your `background_color_class`:
+
+```toml
+# config/_default/params.toml
+
+[params]
+background_color_class = "bg-light-red"
+header_text_color = "near-black"
+```
+
+The site value applies only to headers without an image. Header images have a dark overlay, so they keep the light default text. To change the text on an image, set `header_text_color` in the front matter of the page, or in a cascade for a section:
+
+```toml
+# content/posts/_index.md
++++
+title = "Posts"
+[params]
+featured_image = "/images/posts.jpg"
+header_text_color = "gold"
++++
+```
+
+This setting does not change the navigation or the footer. For navigation links, see the [navigation options](/configuration/reference/#header-and-navigation).
+
 ## Body and font classes
 
 `body_classes` sets the classes on the `<body>` element — typically a typeface
