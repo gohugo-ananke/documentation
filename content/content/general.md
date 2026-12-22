@@ -23,7 +23,7 @@ To set a default author for the whole site, add `author` to your site parameters
 author = "Jane Doe"
 ```
 
-You can credit more than one author by providing a list. On single pages, the names are joined with commas.
+You can credit more than one author by providing a list. The names are joined with commas.
 
 ```yaml
 ---
@@ -34,14 +34,16 @@ author:
 ---
 ```
 
-On single pages, author names are rendered as Markdown, so you can link to a profile:
+Author names are rendered as Markdown, so you can link to a profile:
 
 ```yaml
 author: "[Jane Doe](https://example.com/jane)"
 ```
 
+The translated word "By" stands before the names. To change it, set `by` in your site's `i18n/<language>.toml` file.
+
 > [!WARNING]
-> In Ananke v2.23.0, image summary cards show the author as plain text after the fixed English word "By". Markdown is not rendered there, and a list appears in brackets without commas, for example `By [Jane Doe John Smith]`. On single pages, the translated word "by" is not shown. Use a single plain name if your homepage shows image cards.
+> Before Ananke v2.24.2, image summary cards showed the fixed English word "By" and did not render Markdown or lists, and single pages did not show the word.
 
 A publication date is added with Hugo's standard `date` front matter key. See [Show or hide dates on pages](/configuration/general/#show-or-hide-dates-on-pages) for controlling whether dates appear, and [Localize date format](/configuration/general/#localize-date-format) for changing the format.
 
