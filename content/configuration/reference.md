@@ -5,7 +5,7 @@ date: 2026-06-06T08:00:00.000+0700
 weight: 1000
 ---
 
-This page lists the parameters that Ananke v2.23.0 reads from your site configuration and from page front matter. Each table gives the type, the default value, the places where you can set the option, and the page that explains its use. To learn where configuration files go and how Hugo combines them with the theme defaults, read [How Ananke configuration works](/explanation/configuration/).
+This page lists the parameters that Ananke v2.25.0 reads from your site configuration and from page front matter. Each table gives the type, the default value, the places where you can set the option, and the page that explains its use. To learn where configuration files go and how Hugo combines them with the theme defaults, read [How Ananke configuration works](/explanation/configuration/).
 
 <!-- markdownlint-disable-next-line MD033 -->
 <span id="where-configuration-lives"></span><span id="how-hugo-merges-configuration"></span><span id="how-theme-defaults-work"></span><span id="what-belongs-in-your-site-not-the-theme"></span><span id="installing-the-theme-hugo-module"></span><span id="installing-the-theme-git-submodule"></span><span id="how-to-override-defaults-safely"></span><span id="where-each-example-goes"></span>
@@ -189,6 +189,6 @@ Ananke also reads some of Hugo's own settings. Hugo's documentation describes th
 
 ## Deprecated options
 
-| Option | Replacement | Behaviour in v2.23.0 |
+| Option | Replacement | Behaviour in v2.25.0 |
 | --- | --- | --- |
 | `params.custom_css` | `params.ananke.custom_css` | Still used when `params.ananke.custom_css` is not set or empty, with a warning in the build log. |
