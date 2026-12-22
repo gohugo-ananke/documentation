@@ -105,6 +105,8 @@ params:
 
 Ananke searches the page bundle first, then `assets/`. Bundle images can use a filename such as `header.jpg`. Existing static and external URLs still work, but are not resized. SVG images retain their original URL.
 
+Ananke resizes JPEG, PNG, WebP, GIF, BMP, and TIFF images. From Ananke v2.25.0, it also resizes AVIF images when you build with Hugo v0.162.0 or later. An older Hugo cannot process AVIF, so the header shows the original file.
+
 The optional `ananke.responsive_image_widths` parameter defaults to `[480, 960, 1440, 1920]`. For example, in `config/_default/params.toml`:
 
 ```toml
