@@ -309,6 +309,27 @@ The names above are real hook points wired into the theme.
 names used in the conceptual examples earlier on this page (such as `before-content` or
 `custom-card`) are illustrative — only the hooks listed on that page are called by the theme.
 
+## List the hooks of your site
+
+{{< since "2.25.0" >}}
+
+To see which hooks run on your site, set the verbosity to `debug`:
+
+```toml
+[params.ananke.hooks]
+verbosity = "debug"
+```
+
+At the end of the build, Ananke prints each hook, whether a partial for it exists, and the number of pages on which it ran:
+
+```text
+WARN  ananke/DEBG Hooks Collector: 30 hooks
+WARN  ananke/DEBG content-after: used, pages: 6
+WARN  ananke/DEBG content-before: unused, pages: 6
+```
+
+This level also prints all other hook messages, so remove the setting when you do not need it.
+
 ## Disabling unused hook messages
 
 By default, unused hooks can print CLI messages. This helps theme developers see which hook points exist and which ones have not been implemented by the site.
