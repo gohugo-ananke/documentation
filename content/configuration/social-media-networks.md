@@ -81,16 +81,16 @@ Select the share networks and their order:
 networks = ["email", "facebook", "bluesky", "linkedin"]
 ```
 
-Single pages then show a share link for each network. Use only networks that define a share address; the [built-in networks table](/configuration/social-networks-reference/#built-in-networks) marks them.
+Single pages then show a share link for each network. Use only networks that define a share address, because Ananke skips the others and prints a build warning; the [built-in networks table](/configuration/social-networks-reference/#built-in-networks) marks them.
 
 Share links are plain links built from the page address, title, and summary. They load no third-party scripts.
 
 Two options change the link content:
 
 * `icons` (default `true`): show the network icon in each link. When `false`, the link shows its text.
-* `sharetext` (default `true`): give each link the text "Share on" and the network name. With icons, this text is the link title and accessible name.
+* `sharetext` (default `true`): give each link the text "Share on" and the network name. When `false`, the text is only the network name. With icons, this text is the link title and accessible name.
 
-Do not set both `icons` and `sharetext` to `false`, because the links are then empty.
+When both options are `false`, the links show the network name as text.
 
 ## Disable sharing partially or globally
 
@@ -125,7 +125,9 @@ Front matter, also through `cascade`, takes priority over the site configuration
 
 Ananke shows the SVG file `assets/ananke/socials/<icon>.svg` in each link, where `<icon>` is the network's `icon` value. A file with the same path in your site replaces the theme's file.
 
-In v2.23.0, some built-in networks have no icon file: email, Hacker News, LinkedIn, Slack, Stack Overflow, Twitter, and X. Their links have no visible content. Add your own icon for each network that you use:
+From v2.15.0 to v2.24.1, some built-in networks had no icon file: email, Hacker News, LinkedIn, Slack, Stack Overflow, Twitter, and X. Their links had no visible content. Since v2.25.0, the theme ships these icons except LinkedIn, and a link without an icon file shows its label as text. See [Add a LinkedIn icon](/examples/linkedin-icon/) for the reason and the steps.
+
+To use your own icon:
 
 1. Get an SVG icon for the network, and check that its licence allows your use.
 2. Save it with the name from the [Icon column](/configuration/social-networks-reference/#built-in-networks), for example `assets/ananke/socials/linkedin.svg` or `assets/ananke/socials/envelope.svg`.

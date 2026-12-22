@@ -1,46 +1,49 @@
 ---
 title: Social network reference
-description: "The built-in social networks of Ananke v2.23.0 and the keys of a network definition, including share link particles."
+description: "The built-in social networks of Ananke and the keys of a network definition, including share link particles."
 date: 2026-11-22T00:00:00+07:00
 weight: 510
 ---
 
-This page lists the social networks that Ananke v2.23.0 defines and the keys of a network definition. To add follow or share links to your site, follow [Social media networks](/configuration/social-media-networks/). The other social options are in the [configuration reference](/configuration/reference/#social-links).
+This page lists the social networks that Ananke defines and the keys of a network definition. To add follow or share links to your site, follow [Social media networks](/configuration/social-media-networks/). The other social options are in the [configuration reference](/configuration/reference/#social-links).
 
 ## Built-in networks
 
 Use the slug in `follow.networks` or `share.networks` under `[params.ananke.social]`.
 
 * **Follow link**: "username" means that `username` is enough; "profilelink" means that you must set the complete address in `profilelink`; "no" means that the network has no profile address.
-* **Share link**: "yes" means that the network defines a share address. Do not use a network with "no" in `share.networks`: its link has no valid address.
-* **Icon**: the file in `assets/ananke/socials/` that the link shows. "Not shipped" means that v2.23.0 has no such file, so the link has no visible content. Add your own SVG file with that name to your site's `assets/ananke/socials/` directory.
+* **Share link**: "yes" means that the network defines a share address. Ananke skips a network with "no" in `share.networks` and prints a build warning.
+* **Icon**: the file in `assets/ananke/socials/` that the link shows. A file with the same name in your site replaces it.
 
 | Slug | Label | Follow link | Share link | Icon |
 | --- | --- | --- | --- | --- |
 | `bluesky` | Bluesky | username | yes | `bluesky` |
-| `email` | Email | no | yes | `envelope`, not shipped |
+| `email` | Email | no | yes | `envelope` |
 | `facebook` | Facebook | username | yes | `facebook` |
 | `github` | GitHub | username | no | `github` |
 | `gitlab` | GitLab | username | no | `gitlab` |
-| `hackernews` | Hacker News | username | yes | `hacker-news`, not shipped |
+| `hackernews` | Hacker News | username | yes | `hacker-news` |
 | `instagram` | Instagram | username | no | `instagram` |
 | `keybase` | Keybase | username | no | `keybase` |
-| `linkedin` | LinkedIn | username | yes | `linkedin`, not shipped |
+| `linkedin` | LinkedIn | username | yes | `linkedin`, [not shipped](/examples/linkedin-icon/) |
 | `medium` | Medium | username | no | `medium` |
 | `mastodon` | Mastodon | profilelink | no | `mastodon` |
 | `pinterest` | Pinterest | username | yes | `pinterest` |
 | `reddit` | Reddit | username | yes | `reddit` |
 | `rss` | RSS | profilelink | no | `rss` |
-| `slack` | Slack | profilelink | no | `slack`, not shipped |
-| `stackoverflow` | Stack Overflow | username: your numeric user ID | no | `stack-overflow`, not shipped |
+| `slack` | Slack | profilelink | no | `slack` |
+| `stackoverflow` | Stack Overflow | username: your numeric user ID | no | `stack-overflow` |
 | `telegram` | Telegram | username | yes | `telegram` |
 | `tiktok` | TikTok | username | no | `tiktok` |
 | `tumblr` | Tumblr | username | yes | `tumblr` |
-| `twitter` | Twitter | username | yes | `twitter`, not shipped |
+| `twitter` | Twitter | username | yes | `twitter` |
 | `whatsapp` | WhatsApp | no | yes | `whatsapp` |
 | `xing` | Xing | username | yes | `xing` |
-| `x-twitter` | X | username | yes | `x-twitter`, not shipped |
+| `x-twitter` | X | username | yes | `x-twitter` |
 | `youtube` | YouTube | username | no | `youtube` |
+
+> [!NOTE]
+> From v2.15.0 to v2.24.1, the icon files `envelope`, `hacker-news`, `linkedin`, `slack`, `stack-overflow`, `twitter`, and `x-twitter` were missing, and their links had no visible content. Since v2.25.0, only `linkedin` is missing, and its link shows the label as text. Before v2.25.0, networks without an address were not skipped, and the WhatsApp share link did not work.
 
 For Bluesky, use your full handle as `username`, for example `jdoe.bsky.social`.
 
@@ -54,7 +57,7 @@ A network definition is a table under `[params.ananke.social.networks.<slug>]`. 
 | `label` | Yes | String | The network name in link titles and accessible names. |
 | `color` | No | String | A CSS colour for the hover state of the icon. |
 | `profile` | For follow links | String or `false` | The profile address. `%s` receives `username`. Use `""` when users must set `profilelink`, or `false` when the network has no profile. |
-| `icon` | Yes | String | The name of the SVG file in `assets/ananke/socials/`, without `.svg`. |
+| `icon` | No | String | The name of the SVG file in `assets/ananke/socials/`, without `.svg`. Without a value or a matching file, the link shows its label as text. |
 | `link` | For share links | String | The start of the share address, without `?`. |
 | `particles` | For share links | Table | The query parameters of the share address. See [Particles](#particles). |
 | `separator` | No | String | The character between query parameters. The default is `&`. |
