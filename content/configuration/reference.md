@@ -139,7 +139,7 @@ These options are under `[params.ananke.social]`. See [Social media networks](/c
 | `<network>.rel` | String | None | Site | Value added to the link's `rel` attribute, for example `me`. |
 | `networks.<network>` | Table | 24 networks | Site | Definition of a network. See [Network definition](/configuration/social-networks-reference/#network-definition). |
 
-Before v2.24.2, `share.disable_share` in the site configuration had no effect, and `disable_share: false` in front matter hid the share links.
+Before v2.25.0, `share.disable_share` in the site configuration had no effect, and `disable_share: false` in front matter hid the share links.
 
 The shipped values `follow.new_window_icon` and `icon_path` have no effect, because no template reads them.
 
