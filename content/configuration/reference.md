@@ -133,6 +133,7 @@ These options are under `[params.ananke.social]`. See [Social media networks](/c
 | `share.icons` | Boolean | `true` | Site | Shows an icon in each share link. When `false`, the link shows its text instead. |
 | `share.sharetext` | Boolean | `true` | Site | Gives each share link the text "Share on" and the network label. Links with icons use it as their title and accessible name. When `false`, the text is only the network label. |
 | `share.disable_share` | Boolean | `false` | Site, page | Hides the share links. The front matter key is `disable_share`, without a prefix. See [Disable sharing](/configuration/social-media-networks/#disable-sharing-partially-or-globally). |
+| `icon_path` | String | `"ananke/socials/%s.svg"` | Site | Location of the icon files in `assets/`; `%s` receives the icon name. Icons that do not exist there come from the theme. See [Replace or add icons](/configuration/social-media-networks/#replace-or-add-icons). |
 | `<network>.username` | String | None | Site | Your user name. Ananke inserts it into the network's profile address. |
 | `<network>.profilelink` | String | None | Site | A complete profile address. Replaces the address made from `username`. |
 | `<network>.label` | String | The network label | Site | Network name in the title and accessible name of your follow link. |
@@ -141,7 +142,7 @@ These options are under `[params.ananke.social]`. See [Social media networks](/c
 
 Before v2.25.0, `share.disable_share` in the site configuration had no effect, and `disable_share: false` in front matter hid the share links.
 
-The shipped values `follow.new_window_icon` and `icon_path` have no effect, because no template reads them.
+Before v2.25.0, `icon_path` and `follow.new_window_icon` had no effect. From v2.25.0, `icon_path` works, and `new_window_icon` is removed; you can delete it from your configuration.
 
 ## Shortcodes
 

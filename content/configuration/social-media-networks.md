@@ -133,6 +133,15 @@ To use your own icon:
 2. Save it with the name from the [Icon column](/configuration/social-networks-reference/#built-in-networks), for example `assets/ananke/socials/linkedin.svg` or `assets/ananke/socials/envelope.svg`.
 3. Run `hugo server` and check that the link shows the icon.
 
+To keep your icons in a different folder, set `icon_path` (since v2.25.0). The path is relative to `assets/`, and `%s` stands for the icon name. Ananke uses its own icon when a file does not exist in your folder:
+
+```toml
+# config/_default/params.toml
+
+[ananke.social]
+icon_path = "brand/%s.svg"
+```
+
 Ananke sets `fill: currentColor` on the icons, so use an SVG without its own fill colour.
 
 <!-- markdownlint-disable-next-line MD033 -->
