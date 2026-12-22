@@ -1,11 +1,11 @@
 ---
 title: Front matter
-description: "Reference of the front matter keys that Ananke v2.23.0 reads, and the Hugo keys that change Ananke pages."
+description: "Reference of the front matter keys that Ananke v2.25.0 reads, and the Hugo keys that change Ananke pages."
 date: 2026-01-16T08:00:00.000+0700
 weight: 100
 ---
 
-This page lists the front matter keys that change how Ananke v2.23.0 renders a page. Front matter is the block between `+++` (TOML) or `---` (YAML) markers at the top of a content file. To set a value for all pages of a section, use [`cascade`](https://gohugo.io/content-management/front-matter/#cascade) in the section's `_index.md`.
+This page lists the front matter keys that change how Ananke v2.25.0 renders a page. Front matter is the block between `+++` (TOML) or `---` (YAML) markers at the top of a content file. To set a value for all pages of a section, use [`cascade`](https://gohugo.io/content-management/front-matter/#cascade) in the section's `_index.md`.
 
 <!-- markdownlint-disable-next-line MD033 -->
 <span id="common-options"></span><span id="defaults--fallbacks"></span><span id="notes"></span>
