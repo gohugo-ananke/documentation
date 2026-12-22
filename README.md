@@ -26,6 +26,7 @@ content/            # all documentation pages (Markdown); one section per main m
     shortcodes/     # the theme's shortcodes
   customisation/    # colours, styles, hero, comments, partials
     hooks-and-filters/ # the theme's hooks & filters system
+  hosting/          # one deployment guide per provider; new guides use archetypes/hosting.md
   examples/         # complete example sites and copy-paste recipes
   help/             # troubleshooting, contributing, contributors
 config/             # Hugo configuration
