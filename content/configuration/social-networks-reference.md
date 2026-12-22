@@ -68,13 +68,13 @@ Each key in `particles` becomes a query parameter of the share address. Its valu
 | `permalink` | The page's permanent address. |
 | `title` | The page title. |
 | `description` | The page summary, as plain text. |
-| `image` | Since v2.24.2: the complete address of the page's [featured image](/customisation/hero-section/). Without one, the first entry of `params.images` in the site configuration. |
+| `image` | Since v2.25.0: the complete address of the page's [featured image](/customisation/hero-section/). Without one, the first entry of `params.images` in the site configuration. |
 
 Ananke omits a parameter when its content is empty, for example `image` on a page without an image.
 
 The key `params` is special: Ananke adds its value as it is, for example `params = "mini=true"` adds `mini=true`. Other values are ignored.
 
-Pinterest uses `title` for its description and `image` for its image. Before v2.24.2, it used the summary and the page address, so sharing failed. If your site overrides `ananke.social.networks.pinterest.particles` to correct this, you can remove the override.
+Pinterest uses `title` for its description and `image` for its image. Before v2.25.0, it used the summary and the page address, so sharing failed. If your site overrides `ananke.social.networks.pinterest.particles` to correct this, you can remove the override.
 
 Ananke adds the parameters in alphabetical order of their keys, and starts with the separator. For example, the built-in LinkedIn definition creates this address:
 
