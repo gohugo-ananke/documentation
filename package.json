@@ -25,6 +25,14 @@
     "pagefind": "1.6.0",
     "wireit": "0.15.0"
   },
+  "overrides": {
+    "markdownlint-rule-title-case-style": {
+      "markdownlint": "$markdownlint"
+    },
+    "micromark-extension-math": {
+      "katex": "^0.18.2"
+    }
+  },
   "scripts": {
     "dev": "node scripts/dev.ts",
     "contributors:merge": "node ./scripts/merge-all-contributors.mjs",
