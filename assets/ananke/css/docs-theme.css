@@ -366,7 +366,7 @@ header nav img {
             color-mix(in srgb, var(--docs-surface) 94%, transparent),
             color-mix(in srgb, var(--docs-surface) 94%, transparent)
         ),
-        url("../../images/alexander-grey-YTGt96tGxSY-unsplash.jpg");
+        url("../../images/alexander-grey-YTGt96tGxSY-unsplash.webp");
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
