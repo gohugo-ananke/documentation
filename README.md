@@ -72,7 +72,7 @@ Keep `ananke/` and `documentation/` next to each other, install the documentatio
 npm run dev
 ```
 
-Both commands use the launcher in `documentation/scripts/dev.ts` and serve the documentation site at `http://127.0.0.1:1313/`. The launcher sets `HUGO_MODULE_REPLACEMENTS` to the absolute path of the sibling Ananke working tree. Edits in either repository are included in the preview.
+Both commands use the launcher in `documentation/scripts/dev.ts` and serve the documentation site at `http://127.0.0.1:1313/` by default. The launcher sets `HUGO_MODULE_REPLACEMENTS` to the absolute path of the sibling Ananke working tree. Edits in either repository are included in the preview.
 
 The calling repository determines the companion branch:
 
@@ -89,7 +89,17 @@ The caller stays on its current branch. The launcher prints both starting branch
 
 If a switch is needed, the companion must have no uncommitted or untracked changes. The launcher stops instead of stashing or discarding work. Edits are allowed when the companion is already on the required branch. A detached caller is rejected. Files under `scratch/` are excluded from the dirty-worktree check.
 
-Port 1313 is fixed. If it is occupied, the launcher stops before switching branches and reports the server address. Stop the existing server and rerun the command to select a new branch pair. Restart after switching branches during a session; branch selection runs only at startup. Stopping the server leaves both repositories on the displayed branches.
+To use a different address, for example to open the preview on another device in your network, create `.env` in the `documentation` repository root:
+
+```dotenv
+ANANKE_DEV_URL=https://192.168.1.201:1313/
+```
+
+The launcher reads this file when you start it from either repository. Use an IP address of your computer. The server listens only on that address, not on `127.0.0.1`. The port defaults to 1313. An `ANANKE_DEV_URL` environment variable overrides the file. `.env` is ignored by Git; `.env.schema` describes the setting.
+
+With `https`, Hugo creates a local certificate. Run `hugo server trust` once to make your computer trust it. Another device shows a certificate warning until you also trust Hugo's local certificate authority there.
+
+If the port is occupied, the launcher stops before switching branches and reports the server address. Stop the existing server and rerun the command to select a new branch pair. Restart after switching branches during a session; branch selection runs only at startup. Stopping the server leaves both repositories on the displayed branches.
 
 To check the launcher without changing your real checkouts, run:
 
