@@ -25,7 +25,7 @@ These options are under `[params.ananke]`.
 | Option | Type | Default | Set in | Description |
 | --- | --- | --- | --- | --- |
 | `copy_code` | Boolean | `true` | Site | Shows a copy button on code blocks. Set `false` to remove it. |
-| `custom_css` | List of strings | None | Site | Stylesheets in `assets/`, or partials that return CSS, added after the theme styles. See [Custom CSS](/customisation/custom-css/). |
+| `custom_css` | List of strings | `[]` | Site | Stylesheets in `assets/`, or partials that return CSS, added after the theme styles. See [Custom CSS](/customisation/custom-css/). |
 | `responsive_image_widths` | List of integers | `[480, 960, 1440, 1920]` | Site, page | Widths in pixels for featured image variants. See [Images](/content/images/). |
 | `section_link` | String | None: the section page | Site, page | Destination of the section label above an article title: `first`, or the path of a page in the section. See [hook catalogue](/customisation/hooks-and-filters/all/). |
 | `show_categories` | Boolean | `true` | Site | Shows category terms on single pages. See [General configuration](/configuration/general/#show-taxonomies-on-pages). |
@@ -45,11 +45,11 @@ Site values for these options are under `[params.ananke.pages]`. Page values for
 
 | Option | Type | Default | Set in | Description |
 | --- | --- | --- | --- | --- |
-| `show_date` | Boolean | None: show | Site, page | Shared fallback for `show_single_date` and `show_summary_date`. |
-| `show_single_date` | Boolean | None: show | Site, page | Date on a single page. |
-| `show_summary_date` | Boolean | None: show | Site, page | Date on summary cards, including recent posts on the homepage. |
-| `show_section_title` | Boolean | None: show | Site, page | Section title above the post title on compact list cards. |
-| `show_list_images` | Boolean | None: no images | Site, list page | Uses image cards on list pages. The front matter key is `ananke.pages.show_list_images` in the list page's `_index.md`. See [General configuration](/configuration/general/#show-images-on-list-page-cards). |
+| `show_date` | Boolean | `true` | Site, page | Shared fallback for `show_single_date` and `show_summary_date`. |
+| `show_single_date` | Boolean | None: uses `show_date` | Site, page | Date on a single page. |
+| `show_summary_date` | Boolean | None: uses `show_date` | Site, page | Date on summary cards, including recent posts on the homepage. |
+| `show_section_title` | Boolean | `true` | Site, page | Section title above the post title on compact list cards. |
+| `show_list_images` | Boolean | `false` | Site, list page | Uses image cards on list pages. The front matter key is `ananke.pages.show_list_images` in the list page's `_index.md`. See [General configuration](/configuration/general/#show-images-on-list-page-cards). |
 
 Other date settings:
 
@@ -191,4 +191,4 @@ Ananke also reads some of Hugo's own settings. Hugo's documentation describes th
 
 | Option | Replacement | Behaviour in v2.23.0 |
 | --- | --- | --- |
-| `params.custom_css` | `params.ananke.custom_css` | Still used when `params.ananke.custom_css` is not set, with a warning in the build log. |
+| `params.custom_css` | `params.ananke.custom_css` | Still used when `params.ananke.custom_css` is not set or empty, with a warning in the build log. |
