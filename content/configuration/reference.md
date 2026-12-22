@@ -131,7 +131,7 @@ These options are under `[params.ananke.social]`. See [Social media networks](/c
 | `follow.networks` | List of strings | None: no follow links | Site | Network slugs for follow links in the header and footer. |
 | `share.networks` | List of strings | None: no share links | Site | Network slugs for share links on single pages. |
 | `share.icons` | Boolean | `true` | Site | Shows an icon in each share link. When `false`, the link shows its text instead. |
-| `share.sharetext` | Boolean | `true` | Site | Gives each share link the text "Share on" and the network label. Links with icons use it as their title and accessible name. If you set both `icons` and `sharetext` to `false`, the links are empty. |
+| `share.sharetext` | Boolean | `true` | Site | Gives each share link the text "Share on" and the network label. Links with icons use it as their title and accessible name. When `false`, the text is only the network label. |
 | `share.disable_share` | Boolean | `false` | Site, page | Hides the share links. The front matter key is `disable_share`, without a prefix. See [Disable sharing](/configuration/social-media-networks/#disable-sharing-partially-or-globally). |
 | `<network>.username` | String | None | Site | Your user name. Ananke inserts it into the network's profile address. |
 | `<network>.profilelink` | String | None | Site | A complete profile address. Replaces the address made from `username`. |
