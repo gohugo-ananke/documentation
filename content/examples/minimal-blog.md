@@ -69,7 +69,6 @@ weight = 30
 ```toml
 # config/_default/params.toml
 
-[params]
 mainSections = ["posts"]
 read_more_copy = "Read more"
 show_reading_time = true

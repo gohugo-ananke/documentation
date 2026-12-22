@@ -102,7 +102,6 @@ Ananke can show an estimated reading time and the word count below the title of 
 ```toml
 # config/_default/params.toml
 
-[params]
 show_reading_time = true
 ```
 
@@ -115,7 +114,6 @@ To use your own speed, set the optional `reading_speed` parameter to a number of
 ```toml
 # config/_default/params.toml
 
-[params]
 show_reading_time = true
 reading_speed = 228
 ```

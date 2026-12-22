@@ -316,7 +316,9 @@ names used in the conceptual examples earlier on this page (such as `before-cont
 To see which hooks run on your site, set the verbosity to `debug`:
 
 ```toml
-[params.ananke.hooks]
+# config/_default/params.toml
+
+[ananke.hooks]
 verbosity = "debug"
 ```
 
@@ -339,7 +341,9 @@ To disable unused hook messages, add `unused_hooks` to the hook configuration.
 Example:
 
 ```toml
-[params.ananke.hooks]
+# config/_default/params.toml
+
+[ananke.hooks]
 disable_messages = ["unused_hooks"]
 ```
 

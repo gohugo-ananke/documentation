@@ -24,7 +24,6 @@ featured image, and for the footer. The default is `bg-black`:
 ```toml
 # config/_default/params.toml
 
-[params]
 background_color_class = "bg-blue"
 ```
 
@@ -39,7 +38,6 @@ See [Page headers → fallback](/customisation/hero-section/#choose-the-fallback
 ```toml
 # config/_default/params.toml
 
-[params]
 background_color_class = "bg-light-red"
 header_text_color = "near-black"
 ```
@@ -67,7 +65,6 @@ typeface:
 ```toml
 # config/_default/params.toml
 
-[params]
 body_classes = "avenir bg-near-white"
 ```
 
@@ -84,7 +81,6 @@ page (front matter wins over the site value). The default is `mid-gray`:
 ```toml
 # config/_default/params.toml
 
-[params]
 text_color = "near-black"
 ```
 
@@ -98,7 +94,6 @@ The value must be a valid Tachyons colour class.
 ```toml
 # config/_default/params.toml
 
-[params]
 post_content_classes = "lato"
 ```
 
