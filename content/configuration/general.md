@@ -89,8 +89,7 @@ For each date, Ananke uses the first boolean setting in this order:
 1. The specific page setting: `ananke.show_single_date` or `ananke.show_summary_date`.
 2. The shared page setting: `ananke.show_date`.
 3. The specific site setting: `params.ananke.pages.show_single_date` or `params.ananke.pages.show_summary_date`.
-4. The shared site setting: `params.ananke.pages.show_date`.
-5. The default: show the date.
+4. The shared site setting: `params.ananke.pages.show_date`. The theme default is `true`.
 
 Page settings include values inherited through `cascade`. A page's own `ananke` map takes priority over the cascaded map, as explained below. Pages without a date never show one, even when a setting is `true`.
 
