@@ -36,6 +36,8 @@ Use these guides when you have a specific result in mind. If you want a guided l
 * [Minimal blog](/examples/minimal-blog/).
 * [Multilingual site](/examples/multilingual-site/).
 * [Site without a blog](/examples/no-blog-static-site/).
+* [Business site](/examples/business-site/).
+* [Portfolio site](/examples/portfolio-site/).
 * [Troubleshoot common problems](/help/troubleshooting/).
 
 Some linked pages also contain settings and background information while we organise the documentation. Use [Reference](/reference/) for lookup material and [Explanation](/explanation/) for concepts.
