@@ -145,6 +145,7 @@ missing Go for Module installs.
   variable) to a version that meets the theme's minimum.
 * For Hugo Module sites, ensure the build environment has Go available.
 * Read the **full** build log, not just the last line.
+* Compare your settings with [Deploy to Netlify](/hosting/netlify/).
 
 ### Local Hugo version mismatch
 

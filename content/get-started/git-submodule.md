@@ -90,4 +90,5 @@ In an existing clone, run `git submodule update --init`.
 
 * Add a homepage, a post, and a menu: [Build your first Ananke site](/tutorials/first-site/#give-the-site-a-name).
 * Set your site's options: [Configuration](/configuration/).
+* Publish the site: [Hosting and deployment](/hosting/).
 * Update the theme later: [Update Ananke](/get-started/update-ananke/#update-a-git-submodule).

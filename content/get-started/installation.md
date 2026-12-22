@@ -27,6 +27,8 @@ You can add Ananke to a site in two ways. Both give the same theme and the same 
 | [Hugo Module](/get-started/hugo-module/) *(recommended)* | Update or select a release with one `hugo mod get` command. The version is visible in `go.mod`. No theme files in your repository. | Requires Go. The first build downloads the theme, so it needs network access. | [Hugo Module template](https://github.com/gohugo-ananke/template-hugo-mod) |
 | [Git submodule](/get-started/git-submodule/) | Needs only Git. The theme files are in your project, so you can read them next to your site. | Every clone and deployment must fetch the submodule. Updates need Git commands in the submodule and a commit in your site. | [Git submodule template](https://github.com/gohugo-ananke/template-git-submod) |
 
+Both methods work with the common hosting providers. See [Hosting and deployment](/hosting/) for what each method needs.
+
 Neither method updates the theme by itself. Your site keeps its release until you update it; see [Update Ananke](/get-started/update-ananke/).
 
 With either method, do not edit the theme files. Change the theme behaviour from your own project instead; see [How Ananke configuration works](/explanation/configuration/#your-site-not-the-theme).

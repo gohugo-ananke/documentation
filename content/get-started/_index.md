@@ -36,6 +36,7 @@ Follow [Build your first Ananke site](/tutorials/first-site/). The exercise inst
 * [Configuration](/configuration/): site title, menus, homepage, social links, SEO, and languages.
 * [Content](/content/): front matter, images, summaries, taxonomies, and shortcodes.
 * [Customisation](/customisation/): colours, styles, custom CSS, page headers, and hooks.
+* [Hosting and deployment](/hosting/): publish your site with a provider.
 * [Examples and recipes](/examples/): complete site configurations.
 
 If something does not work, see [Troubleshooting](/help/troubleshooting/).

@@ -14,6 +14,11 @@ Use these guides when you have a specific result in mind. If you want a guided l
 * [Update Ananke to a newer release](/get-started/update-ananke/), including [social links from Ananke 2.10 or earlier](/get-started/upgrade-social-links/).
 * [Upgrade from theNewDynamic](/get-started/upgrade-from-thenewdynamic/).
 
+## Publish your site
+
+* [Hosting and deployment](/hosting/): settings for every provider.
+* [Deploy to GitHub Pages](/hosting/github-pages/), [Netlify](/hosting/netlify/), or [Cloudflare](/hosting/cloudflare/).
+
 ## Configure your site
 
 * [Configure the homepage](/configuration/homepage/) and [navigation menus](/configuration/menus/).
