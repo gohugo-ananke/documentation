@@ -43,7 +43,7 @@ author: "[Jane Doe](https://example.com/jane)"
 The translated word "By" stands before the names. To change it, set `by` in your site's `i18n/<language>.toml` file.
 
 > [!WARNING]
-> Before Ananke v2.24.2, image summary cards showed the fixed English word "By" and did not render Markdown or lists, and single pages did not show the word.
+> Before Ananke v2.25.0, image summary cards showed the fixed English word "By" and did not render Markdown or lists, and single pages did not show the word.
 
 A publication date is added with Hugo's standard `date` front matter key. See [Show or hide dates on pages](/configuration/general/#show-or-hide-dates-on-pages) for controlling whether dates appear, and [Localize date format](/configuration/general/#localize-date-format) for changing the format.
 
