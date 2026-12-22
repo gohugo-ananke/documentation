@@ -37,6 +37,18 @@ not set.
   `hugo mod get github.com/gohugo-ananke/ananke/v2 && hugo mod tidy`.
 * Verify with `hugo mod graph` (Hugo Module) or `git -C themes/ananke describe --tags` (Git submodule).
 
+### A setting has no effect
+
+**Symptoms:** you set a theme option, the build shows no error, and the site does not change.
+
+**Likely causes:** the option is in the wrong table. The file `config/_default/params.toml` already is the `params` table. If you add a `[params]` line to it, Hugo stores your values under `params.params`, where the theme does not find them.
+
+**Fix:**
+
+* In `config/_default/params.toml`, write the option without `params`, for example `show_reading_time = true` or `[ananke]`.
+* In a single `hugo.toml`, write it with `params`, for example `[params]` or `[params.ananke]`.
+* Run `hugo config` and look for a `[params.params]` table. If there is one, move its values.
+
 ### The homepage is blank
 
 **Symptoms:** the homepage shows little or no content.

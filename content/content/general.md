@@ -19,7 +19,8 @@ author: Jane Doe
 To set a default author for the whole site, add `author` to your site parameters. Page front matter overrides the site default.
 
 ```toml
-[params]
+# config/_default/params.toml
+
 author = "Jane Doe"
 ```
 

@@ -120,7 +120,9 @@ Ananke shows child entries of the `main` menu as a submenu under their parent en
 Set the optional `submenu_mode` parameter to choose how parent entries behave. In a single `config.toml` or `hugo.toml`, use:
 
 ```toml
-[params.ananke.navigation]
+# config/_default/params.toml
+
+[ananke.navigation]
 submenu_mode = "hover"
 ```
 

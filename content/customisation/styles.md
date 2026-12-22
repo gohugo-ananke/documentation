@@ -12,8 +12,9 @@ This page covers the body classes, hyphenation, and the stylesheet changes in An
 The theme is set, by default, to use a near-white background color and the "Avenir" or serif typeface. You can change these in your config file with the `body_classes` parameter, like this:
 
 ```toml
-[params]
-  body_classes = "avenir bg-near-white"
+# config/_default/params.toml
+
+body_classes = "avenir bg-near-white"
 ```
 
 which will give you a body class like this:

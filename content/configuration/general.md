@@ -16,7 +16,8 @@ To add a contact form to a page, see [Contact form](/content/shortcodes/contact-
 You can replace the title of your site in the top left corner of each page with your own logo. To do that put your own logo into the `static` directory of your website, and add the `site_logo` parameter to the site params in your config file. For example:
 
 ```toml
-[params]
+# config/_default/params.toml
+
 site_logo = "img/logo.svg"
 ```
 
@@ -29,7 +30,8 @@ To add entries to the header menu, from the configuration or from page front mat
 Dates of blog posts and single pages are rendered with the default date format commonly used in the USA and Canada. It is possible to specify a different format.
 
 ```toml
-[params]
+# config/_default/params.toml
+
 date_format = "2. January 2006"
 ```
 
@@ -54,7 +56,9 @@ The terms use Hugo's taxonomy links, so the corresponding taxonomy must be enabl
 Categories are shown by default. To hide the category terms on single pages site-wide, set `show_categories` to `false` in the `ananke` parameters:
 
 ```toml
-[params.ananke]
+# config/_default/params.toml
+
+[ananke]
 show_categories = false
 ```
 
@@ -71,7 +75,9 @@ Ananke shows dates by default on single pages and summary cards, including recen
 For example, show dates on single pages and hide them on cards across the site:
 
 ```toml
-[params.ananke.pages]
+# config/_default/params.toml
+
+[ananke.pages]
 show_single_date = true
 show_summary_date = false
 ```
@@ -98,7 +104,9 @@ Page settings include values inherited through `cascade`. A page's own `ananke` 
 Ananke shows the title of the section above the post title on compact summary cards on list pages. You can hide the section title on all cards by setting `ananke.pages.show_section_title` to `false`.
 
 ```toml
-[params.ananke.pages]
+# config/_default/params.toml
+
+[ananke.pages]
 show_section_title = false
 ```
 
@@ -136,7 +144,9 @@ The example keeps dates on single pages. Use `show_single_date: false` to hide t
 By default, list pages render compact summary cards without images. You can opt in to image cards for list pages by enabling the `ananke.pages.show_list_images` parameter.
 
 ```toml
-[params.ananke.pages]
+# config/_default/params.toml
+
+[ananke.pages]
 show_list_images = true
 ```
 

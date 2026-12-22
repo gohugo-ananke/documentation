@@ -89,7 +89,6 @@ clean.
 
 ```toml
 # config/_default/params.toml
-[params]
 announcement = 'We are <a href="/launch/">launching something new</a>.'
 ```
 

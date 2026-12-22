@@ -49,7 +49,6 @@ defaults to `3`:
 ```toml
 # config/_default/params.toml
 
-[params]
 recent_posts_number = 3
 ```
 
@@ -70,8 +69,8 @@ The "More" list and these links show only when the site has more posts than `rec
 
 > [!NOTE]
 > `show_recent_posts` lives under the `[ananke]` table, while
-> `recent_posts_number` is a top-level `[params]` value. This is intentional —
-> copy each example to the table shown in its comment.
+> `recent_posts_number` is directly under the site parameters, outside that table. This is intentional —
+> copy each example to the file and table that it shows.
 
 ## Which section recent posts come from
 
@@ -80,7 +79,6 @@ Recent posts are drawn from your site's main sections. If you do not set them, H
 ```toml
 # config/_default/params.toml
 
-[params]
 mainSections = ["posts"]
 ```
 
