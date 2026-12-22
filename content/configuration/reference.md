@@ -110,7 +110,7 @@ These options are directly under `[params]`.
 | `site_logo` | String | None: the site title | Site | Path of a logo image that replaces the site title in the header. See [General configuration](/configuration/general/#logo). |
 | `favicon` | String | None | Site | Path of the favicon file, relative to the site root. |
 | `description` | String | None | Site | Meta description of the homepage, list pages, and taxonomy pages without their own description. Single pages use their summary instead. See [SEO](/configuration/seo/). |
-| `author` | String | None | Site, page | Author name for metadata and article bylines. See [Authors and read more links](/content/general/). |
+| `author` | String or list of strings | None | Site, page | Author names for metadata and article bylines. See [Authors and read more links](/content/general/). |
 
 ## Summaries and reading time
 
