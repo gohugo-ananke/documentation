@@ -1,14 +1,37 @@
 import { execFileSync, spawn } from "node:child_process";
 import { once } from "node:events";
-import { realpathSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { createServer } from "node:net";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseEnv } from "node:util";
 
 const documentation = realpathSync(
   join(dirname(fileURLToPath(import.meta.url)), ".."),
 );
-const address = "http://127.0.0.1:1313/";
+const defaultAddress = "http://127.0.0.1:1313/";
+
+/**
+ * Read the optional ANANKE_DEV_URL from the environment or from .env. Only this
+ * key is used, so other values in .env do not reach Hugo.
+ */
+function configuredUrl(): URL | undefined {
+  const file = join(documentation, ".env");
+  const value =
+    process.env["ANANKE_DEV_URL"] ??
+    (existsSync(file)
+      ? parseEnv(readFileSync(file, "utf8"))["ANANKE_DEV_URL"]
+      : undefined);
+  if (!value) return undefined;
+  const url = URL.canParse(value) ? new URL(value) : undefined;
+  if (!url || !["http:", "https:"].includes(url.protocol)) {
+    throw new Error(
+      "ANANKE_DEV_URL must be a full HTTP or HTTPS URL, for example https://192.168.1.201:1313/.",
+    );
+  }
+  url.port ||= "1313";
+  return url;
+}
 
 function git(directory: string, ...args: string[]): string {
   return execFileSync("git", ["-C", directory, ...args], {
@@ -27,15 +50,25 @@ function hasLocalBranch(directory: string, branch: string): boolean {
   }
 }
 
-async function checkPort(): Promise<void> {
+async function checkPort(
+  host: string,
+  port: number,
+  address: string,
+): Promise<void> {
   const probe = createServer();
   try {
-    probe.listen({ host: "127.0.0.1", port: 1313, exclusive: true });
+    probe.listen({ host, port, exclusive: true });
     await once(probe, "listening");
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "EADDRINUSE") {
+    const { code } = error as NodeJS.ErrnoException;
+    if (code === "EADDRNOTAVAIL" || code === "ENOTFOUND") {
       throw new Error(
-        `Port 1313 is already in use (${address}). Stop the existing server and rerun npm run dev to apply branch selection.`,
+        `This computer does not have the address ${host}. Correct ANANKE_DEV_URL and rerun npm run dev.`,
+      );
+    }
+    if (code === "EADDRINUSE") {
+      throw new Error(
+        `Port ${port} is already in use (${address}). Stop the existing server and rerun npm run dev to apply branch selection.`,
       );
     }
     throw error;
@@ -52,9 +85,13 @@ async function main(): Promise<void> {
   const ananke = realpathSync(join(documentation, "..", "ananke"));
   if (process.argv.length > 2) {
     throw new Error(
-      "npm run dev takes no arguments; the documentation server always uses port 1313.",
+      "npm run dev takes no arguments; set ANANKE_DEV_URL to change the server address.",
     );
   }
+  const url = configuredUrl();
+  const address = url?.href ?? defaultAddress;
+  const host = url?.hostname ?? "127.0.0.1";
+  const port = Number(url?.port ?? 1313);
   const caller = realpathSync(process.cwd());
   if (caller !== ananke && caller !== documentation) {
     throw new Error(
@@ -103,7 +140,14 @@ async function main(): Promise<void> {
   }
 
   // Check before switching branches: an existing preview must be stopped first.
-  await checkPort();
+  // A preview on the default address does not block a different host, so check both.
+  for (const candidate of new Set([host, "127.0.0.1"])) {
+    await checkPort(
+      candidate,
+      port,
+      candidate === host ? address : `http://${candidate}:${port}/`,
+    );
+  }
   if (branches.get(companion) !== target) {
     if (!hasLocalBranch(companion, target)) {
       throw new Error(
@@ -147,9 +191,11 @@ async function main(): Promise<void> {
       "development",
       "--disableFastRender",
       "--bind",
-      "127.0.0.1",
+      host,
       "--port",
-      "1313",
+      String(port),
+      ...(url ? ["--baseURL", url.href] : []),
+      ...(url?.protocol === "https:" ? ["--tlsAuto"] : []),
     ],
     {
       cwd: documentation,

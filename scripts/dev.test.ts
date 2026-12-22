@@ -90,11 +90,15 @@ function fixture(anankeBranch: string, documentationBranch: string) {
   return {
     ananke,
     documentation,
-    run(caller: string) {
+    run(caller: string, devUrl?: string) {
       return spawnSync("npm", ["run", "dev"], {
         cwd: caller,
         encoding: "utf8",
-        env: { ...process.env, PATH: `${bin}:${process.env.PATH}` },
+        env: {
+          ...process.env,
+          ANANKE_DEV_URL: devUrl,
+          PATH: `${bin}:${process.env.PATH}`,
+        },
       });
     },
   };
@@ -192,6 +196,70 @@ for (const callerName of ["ananke", "documentation"] as const) {
       /No branch switch: .* is already on feat\/example/,
     );
     assert.doesNotMatch(result.stdout, /Switched /);
+  });
+}
+
+function hugoArgs(stdout: string): string[] {
+  return JSON.parse(stdout.split("HUGO_CALL=")[1].trim()).args;
+}
+
+for (const callerName of ["ananke", "documentation"] as const) {
+  test(`${callerName}: .env sets the address and enables TLS`, () => {
+    const f = fixture("development", "development");
+    writeFileSync(
+      join(f.documentation, ".env"),
+      "ANANKE_DEV_URL=https://127.0.0.2:14313\n",
+    );
+    const result = f.run(f[callerName]);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(
+      result.stdout,
+      /Serving documentation at https:\/\/127\.0\.0\.2:14313\//,
+    );
+    assert.deepEqual(hugoArgs(result.stdout).slice(4), [
+      "--bind",
+      "127.0.0.2",
+      "--port",
+      "14313",
+      "--baseURL",
+      "https://127.0.0.2:14313/",
+      "--tlsAuto",
+    ]);
+  });
+}
+
+test("the environment overrides .env, and HTTP does not enable TLS", () => {
+  const f = fixture("development", "development");
+  writeFileSync(
+    join(f.documentation, ".env"),
+    "ANANKE_DEV_URL=https://127.0.0.2:14313\n",
+  );
+  const result = f.run(f.documentation, "http://127.0.0.3/documentation/");
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(hugoArgs(result.stdout).slice(4), [
+    "--bind",
+    "127.0.0.3",
+    "--port",
+    "1313",
+    "--baseURL",
+    "http://127.0.0.3:1313/documentation/",
+  ]);
+});
+
+for (const [value, message] of [
+  ["192.168.1.201:1313", /must be a full HTTP or HTTPS URL/],
+  ["https://192.0.2.1:14313", /does not have the address 192\.0\.2\.1/],
+] as const) {
+  test(`rejects ANANKE_DEV_URL=${value} before a branch switch`, () => {
+    const f = fixture("main", "development");
+    const result = f.run(f.ananke, value);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, message);
+    assert.equal(
+      git(f.documentation, "branch", "--show-current"),
+      "development",
+    );
+    assert.doesNotMatch(result.stdout, /HUGO_CALL=/);
   });
 }
 

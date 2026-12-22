@@ -7,6 +7,9 @@ resources/_gen
 # Local development environment files
 .hugo_build.lock
 
+# Local settings
+/.env
+
 # Dependency directories
 node_modules
 
