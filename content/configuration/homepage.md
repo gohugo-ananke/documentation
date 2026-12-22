@@ -57,6 +57,17 @@ After the first `recent_posts_number` posts (shown as summary cards), the
 homepage adds a "More" list with links to the next few posts, so visitors can
 reach older content without a full archive page.
 
+{{< since "2.24.2" >}}
+
+Below the "More" list, the homepage links to the list page of each [main section](#which-section-recent-posts-come-from) that has posts, for example "All Posts". The link text uses the title of the section, which you can set in its `_index.md`. To change the word "All", set `allTitle` in your site's `i18n/<language>.toml` file:
+
+```toml
+[allTitle]
+other = "Browse all {{.Title }}"
+```
+
+The "More" list and these links show only when the site has more posts than `recent_posts_number`.
+
 > [!NOTE]
 > `show_recent_posts` lives under the `[ananke]` table, while
 > `recent_posts_number` is a top-level `[params]` value. This is intentional —
