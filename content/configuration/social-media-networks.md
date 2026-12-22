@@ -83,7 +83,7 @@ networks = ["email", "facebook", "bluesky", "linkedin"]
 
 Single pages then show a share link for each network. Use only networks that define a share address, because Ananke skips the others and prints a build warning; the [built-in networks table](/configuration/social-networks-reference/#built-in-networks) marks them.
 
-Share links are plain links built from the page address, title, and summary. They load no third-party scripts.
+Share links are plain links built from the page address, title, summary, and, for Pinterest, the featured image. They load no third-party scripts.
 
 Two options change the link content:
 
