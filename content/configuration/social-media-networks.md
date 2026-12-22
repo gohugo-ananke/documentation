@@ -103,19 +103,20 @@ disable_share: true
 ---
 ```
 
-> [!WARNING]
-> In Ananke v2.23.0, any `disable_share` value in front matter hides the share links, also `disable_share: false`. Remove the key to show share links on a page. See [ananke#1140](https://github.com/gohugo-ananke/ananke/issues/1140).
-
-To remove share links from all pages, leave `ananke.social.share.networks` unset, or set it to an empty list. The theme ships no share networks by default:
+To hide the share links on all pages, but keep your list of networks, set `disable_share` in the site configuration:
 
 ```toml
 # config/_default/params.toml
 
 [ananke.social.share]
-networks = []
+networks = ["email", "facebook"]
+disable_share = true
 ```
 
-The option `ananke.social.share.disable_share` in the site configuration has no effect in Ananke v2.23.0.
+Front matter, also through `cascade`, takes priority over the site configuration. To show share links on one page of such a site, set `disable_share: false` on that page.
+
+> [!WARNING]
+> Before Ananke v2.25.0, the site option had no effect, and `disable_share: false` in front matter hid the share links. In these versions, remove the key to show share links on a page, and leave `ananke.social.share.networks` unset to remove them from all pages.
 
 <!-- markdownlint-disable-next-line MD033 -->
 <span id="icons"></span><span id="adding-new-icons"></span><span id="further-reading"></span><span id="notes"></span><span id="font-awesome"></span><span id="customize-icons"></span>

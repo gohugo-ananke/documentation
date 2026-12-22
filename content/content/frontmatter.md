@@ -35,7 +35,7 @@ Hugo reads these keys itself; the table says how Ananke uses them. Hugo's [front
 | `cover_dimming_class` | String | `"bg-black-60"` | The overlay on the header image, on single pages. |
 | `omit_header_text` | Boolean | `false` | Hides the title and description in a header with an image, on single pages. |
 | `toc` | Boolean | `false` | Shows Hugo's table of contents next to the content of a single page. |
-| `disable_share` | Boolean | None | Hides the share links. In v2.23.0, any value hides them, also `false`; see [ananke#1140](https://github.com/gohugo-ananke/ananke/issues/1140). |
+| `disable_share` | Boolean | None | `true` hides the share links. `false` shows them, also when the site configuration hides them. Before v2.25.0, `false` also hid them. |
 | `private` | Boolean | `false` | Sets `noindex, nofollow` for this page. See [SEO](/configuration/seo/#content-indexing). |
 | `canonicalUrl` | String | The page's own address | The canonical address, for content first published elsewhere. |
 | `author` | String or list of strings | `params.author` | The author in metadata, below the title, and on image cards. See [Author](/content/general/#author) for the display rules. |

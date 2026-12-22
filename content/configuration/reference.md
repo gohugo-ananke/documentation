@@ -132,18 +132,16 @@ These options are under `[params.ananke.social]`. See [Social media networks](/c
 | `share.networks` | List of strings | None: no share links | Site | Network slugs for share links on single pages. |
 | `share.icons` | Boolean | `true` | Site | Shows an icon in each share link. When `false`, the link shows its text instead. |
 | `share.sharetext` | Boolean | `true` | Site | Gives each share link the text "Share on" and the network label. Links with icons use it as their title and accessible name. If you set both `icons` and `sharetext` to `false`, the links are empty. |
+| `share.disable_share` | Boolean | `false` | Site, page | Hides the share links. The front matter key is `disable_share`, without a prefix. See [Disable sharing](/configuration/social-media-networks/#disable-sharing-partially-or-globally). |
 | `<network>.username` | String | None | Site | Your user name. Ananke inserts it into the network's profile address. |
 | `<network>.profilelink` | String | None | Site | A complete profile address. Replaces the address made from `username`. |
 | `<network>.label` | String | The network label | Site | Network name in the title and accessible name of your follow link. |
 | `<network>.rel` | String | None | Site | Value added to the link's `rel` attribute, for example `me`. |
 | `networks.<network>` | Table | 24 networks | Site | Definition of a network. See [Network definition](/configuration/social-networks-reference/#network-definition). |
 
-Share links on a page are hidden when its front matter contains `disable_share`. In v2.23.0, this includes `disable_share: false`.
+Before v2.25.0, `share.disable_share` in the site configuration had no effect, and `disable_share: false` in front matter hid the share links.
 
-Some shipped values have no effect in v2.23.0:
-
-* `share.disable_share` in the site configuration does not hide share links.
-* `follow.new_window_icon` and `icon_path` are in the theme defaults, but no template reads them.
+The shipped values `follow.new_window_icon` and `icon_path` have no effect, because no template reads them.
 
 ## Shortcodes
 
