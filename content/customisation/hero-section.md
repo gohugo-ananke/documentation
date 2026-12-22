@@ -90,7 +90,7 @@ Without an image, the default navigation/header background is black. Set its col
 background_color_class = "bg-dark-blue"
 ```
 
-This setting also affects the footer. It does not set an image overlay or the background behind a transparent image. Use a Tachyons background class that keeps navigation readable.
+This setting also affects the footer. It does not set an image overlay or the background behind a transparent image. Use a Tachyons background class that keeps navigation readable. From Ananke v2.25.0, you can change the colour of the title and the description with [`header_text_color`](/customisation/colours/#header-text-colour).
 
 ## Control the crop and alignment
 
