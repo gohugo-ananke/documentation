@@ -48,6 +48,7 @@ Site values for these options are under `[params.ananke.pages]`. Page values for
 | `show_date` | Boolean | `true` | Site, page | Shared fallback for `show_single_date` and `show_summary_date`. |
 | `show_single_date` | Boolean | None: uses `show_date` | Site, page | Date on a single page. |
 | `show_summary_date` | Boolean | None: uses `show_date` | Site, page | Date on summary cards, including recent posts on the homepage. |
+| `show_lastmod` | Boolean | `false` | Site, page | Modification date on a single page, if it is on a later day than the date. See [General configuration](/configuration/general/#show-the-modification-date). |
 | `show_section_title` | Boolean | `true` | Site, page | Section title above the post title on compact list cards. |
 | `show_list_images` | Boolean | `false` | Site, list page | Uses image cards on list pages. The front matter key is `ananke.pages.show_list_images` in the list page's `_index.md`. See [General configuration](/configuration/general/#show-images-on-list-page-cards). |
 
