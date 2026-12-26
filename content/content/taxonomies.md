@@ -67,7 +67,7 @@ Ananke renders the terms page with `taxonomy.html` and the page of one term with
 
 ## Changing or adding taxonomies
 
-To add a custom taxonomy — for example `authors` — declare it alongside the
+To add a custom taxonomy — for example `author` — declare it alongside the
 defaults. Remember that declaring `[taxonomies]` replaces Hugo's defaults, so
 include `tag` and `category` if you still want them:
 
@@ -77,7 +77,7 @@ include `tag` and `category` if you still want them:
 [taxonomies]
 tag = "tags"
 category = "categories"
-author = "authors"
+author = "author"
 ```
 
 Then use it in front matter:
@@ -85,9 +85,11 @@ Then use it in front matter:
 ```toml
 +++
 title = "A post"
-authors = ["jane-doe"]
+author = ["Jane Doe"]
 +++
 ```
+
+Hugo lists the posts of this author at `/author/jane-doe/`. The taxonomy uses `author`, not `authors`, because Ananke reads the `author` key for the [author below the title](/content/general/#author). To offer a feed for each author, see [RSS feeds for tags and authors](/content/rss-feeds/).
 
 For the full reference, see
 [Hugo's taxonomy documentation](https://gohugo.io/content-management/taxonomies/).
