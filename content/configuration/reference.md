@@ -104,6 +104,14 @@ These options are directly under `[params]`, not under `[params.ananke]`. Each v
 | `cover_dimming_class` | String | `"bg-black-60"` | Site | Overlay on the header image on list pages and the homepage. |
 | `cover_dimming_class` | String | `"bg-black-60"` | Page | Overlay on the header image on a single page. The site value does not apply to single pages. |
 
+## Footer
+
+This option is under `[params.ananke.footer]`. See [Footer](/customisation/footer/) for the footer menu and the hook.
+
+| Option | Type | Default | Set in | Description |
+| --- | --- | --- | --- | --- |
+| `text` | String | None | Site, page | Markdown text below the copyright, for example a licence or credits. From Ananke v2.27.0. |
+
 ## Site identity
 
 These options are directly under `[params]`.

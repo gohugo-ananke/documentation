@@ -14,6 +14,7 @@ The pages in this section explain how to change the look and behaviour of Ananke
 * **Change or turn off hyphenation, or upgrade stylesheets from Ananke 2.15 or earlier:** read [Styles](/customisation/styles/).
 * **Change the header background, overlay, or height:** read [Page headers](/customisation/hero-section/).
 * **Arrange header components, style navigation, or migrate header overrides:** read [Header layout and hooks](/customisation/header/).
+* **Add links, a licence, or credits to the footer:** read [Footer](/customisation/footer/).
 * **Add comments to posts:** read [Comments](/customisation/comments/).
 * **Add markup to a page without copying templates:** read [Hooks & filters](/customisation/hooks-and-filters/).
 * **Replace a theme template:** read [Overriding partials](/customisation/overriding-partials/) and the [Layout map](/customisation/layout-map/).

@@ -33,7 +33,7 @@ Use these guides when you have a specific result in mind. If you want a guided l
 * [Offer RSS feeds for tags and authors](/content/rss-feeds/).
 * [Control summaries and reading time](/content/summaries-and-reading-time/) and [show a table of contents](/content/table-of-contents/).
 * [Add a contact form](/content/shortcodes/contact-form/) or [comments](/customisation/comments/).
-* [Add custom CSS](/customisation/custom-css/), [configure page headers](/customisation/hero-section/), or [override a partial](/customisation/overriding-partials/).
+* [Add custom CSS](/customisation/custom-css/), [configure page headers](/customisation/hero-section/), [add links and a licence to the footer](/customisation/footer/), or [override a partial](/customisation/overriding-partials/).
 * [Use Sass or another preprocessor](/customisation/custom-css/#use-sass-scss-or-another-preprocessor) with your custom CSS.
 * [Use a hook](/customisation/hooks-and-filters/examples/), for example to [add an edit link below every page](/customisation/hooks-and-filters/examples/#add-an-edit-link-below-every-page), or [add a LinkedIn icon](/examples/linkedin-icon/).
 

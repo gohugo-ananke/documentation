@@ -41,6 +41,7 @@ These wrap the main structural regions of the page (`layouts/baseof.html`).
 | `main-before` | Start of `<main>`, before the page content block | Hero add-ons, page-level notices |
 | `main-after` | End of `<main>`, after the page content block | Related-content blocks, calls to action |
 | `footer-before` | Immediately before the site footer | Newsletter sign-up, sponsor strip |
+| `footer-content` | End of the site footer, inside `<footer>`. From Ananke v2.27.0. | Badges, legal text with markup. See [Footer](/customisation/footer/). |
 | `footer-after` | Immediately after the site footer | Back-to-top button, legal line |
 
 ## Content hooks
