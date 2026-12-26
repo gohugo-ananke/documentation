@@ -297,11 +297,8 @@ The theme has this string only in English. If a language has no translation, Hug
 ## What the theme does and does not render
 
 * The theme renders the `main` menu with one level of [submenus](#submenus), except in `toplevel` mode, which omits child lists. Entries below the second level show inside the submenu of their top-level entry.
-* The theme does **not** use a separate footer menu. Footer links come from the
-  social follow links and the site footer partial, not from a Hugo `footer`
-  menu. To change the footer, override
-  [`layouts/_partials/site-footer.html`](https://gohugo.io/templates/lookup-order/)
-  in your project.
+* From Ananke v2.27.0, the theme renders the top level of the `footer` menu in the site footer. See [Footer](/customisation/footer/#add-a-menu).
+* The theme does not render menus with other names.
 
 For the general Hugo reference on menus, see
 [Hugo's menu documentation](https://gohugo.io/content-management/menus/).

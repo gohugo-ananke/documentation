@@ -50,7 +50,7 @@ Hugo uses your version instead of the theme's.
    layouts/_partials/site-footer.html
    ```
 
-3. Edit your copy. For instance, add a copyright line.
+3. Edit your copy. For a menu, a licence, or credits, you do not need an override: see [Footer](/customisation/footer/).
 4. Run `hugo server` and confirm your version renders.
 
 You only need to copy the **one** partial you are changing. Everything else
