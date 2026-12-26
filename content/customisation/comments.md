@@ -110,4 +110,4 @@ Both systems load third-party JavaScript and may set cookies or collect visitor
 data, so mention them in your privacy policy. For Disqus, Hugo's
 [privacy configuration](https://gohugo.io/configuration/privacy/) can further
 restrict its behaviour. Only enable a comment system in production if your
-privacy notices cover it.
+privacy notices cover it. To load comments only after the visitor agrees, [add a cookie consent dialogue](/how-to/cookie-consent/).
