@@ -82,7 +82,42 @@ Recent posts are drawn from your site's main sections. If you do not set them, H
 mainSections = ["posts"]
 ```
 
-Posts are in Hugo's default order: by `weight` first, then by date with the newest first, then by title. A post with a `weight` in its front matter therefore comes before newer posts without one.
+Posts are in Hugo's default order: by `weight` first, then by date with the newest first, then by title. A post with a `weight` in its front matter therefore comes before newer posts without one. To use a different order, see [Order of the posts](#order-of-the-posts).
+
+## Order of the posts
+
+{{< since "2.28.0" >}}
+
+Set `order_by` to select the field that sorts the recent posts, and `order_direction` to select the direction. This example shows the oldest posts first:
+
+```toml
+# config/_default/params.toml
+
+[ananke.home]
+order_by = "date"
+order_direction = "asc"
+```
+
+| `order_by` | Sorts by | Direction when `order_direction` is empty |
+| --- | --- | --- |
+| `weight` (default) | Hugo's default order: `weight`, then the newest date, then the title | `asc` |
+| `date` | Date of the post, without its `weight` | `desc`, the newest first |
+| `publishdate` | Publication date | `desc`, the newest first |
+| `lastmod` | Date of the last change | `desc`, the newest first |
+| `title` | Title | `asc`, from A to Z |
+
+The order applies to the summary cards and to the "More" list. If you use more than one main section, Ananke sorts the posts of all these sections together. An invalid value gives a warning in the build output, and Ananke uses the default.
+
+You can also set both options in the front matter of the homepage, for example to use a different order for one language. Front matter has priority over the site configuration:
+
+```toml
+# content/_index.md, between the +++ lines
+
+[params.ananke.home]
+order_by = "title"
+```
+
+These options change only the homepage. Section pages, such as `/posts/`, keep Hugo's default order.
 
 ## A homepage without blog posts
 
