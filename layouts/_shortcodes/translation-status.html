@@ -1,0 +1,90 @@
+{{- /*
+  Shows the translation status of the theme that builds this site.
+  The theme records the origin of each translation in
+  data/ananke/localisation/<language>.json, see scripts/localisation/README.md
+  in the theme repository. Its command `npm run i18n:analyse` applies the same
+  rules. Keep the two in step.
+
+    green   all texts are translated, and a person wrote or checked each one
+    yellow  all texts are translated, but some are not checked by a person
+    red     some translations are missing or outdated
+*/ -}}
+{{- $languages := slice -}}
+{{- with index hugo.Data "ananke" -}}
+  {{- $languages = .localisation | default slice -}}
+{{- end -}}
+{{- $labels := dict "green" "Finished" "yellow" "Needs a check" "red" "Incomplete" -}}
+{{- $icons := dict "green" "🟢" "yellow" "🟡" "red" "🔴" -}}
+{{- $headers := slice "Language" "Status" "Translated" "Origin" "Checked" -}}
+{{- $counts := dict "green" 0 "yellow" 0 "red" 0 -}}
+{{- $rows := slice -}}
+{{- range $languages -}}
+  {{- $total := len .entries -}}
+  {{- $translated := 0 -}}
+  {{- $verified := 0 -}}
+  {{- $origin := dict "human" 0 "ai" 0 "unknown" 0 -}}
+  {{- $people := slice -}}
+  {{- range .entries -}}
+    {{- with .translator }}{{ $people = $people | append . }}{{ end -}}
+    {{- with .reviewer }}{{ $people = $people | append . }}{{ end -}}
+    {{- if eq .state "translated" -}}
+      {{- $translated = add $translated 1 -}}
+      {{- $origin = merge $origin (dict .method (add (index $origin .method) 1)) -}}
+      {{- if or (eq .method "human") .reviewer }}{{ $verified = add $verified 1 }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $light := "red" -}}
+  {{- if and $total (eq $translated $total) -}}
+    {{- $light = cond (eq $verified $total) "green" "yellow" -}}
+  {{- end -}}
+  {{- $counts = merge $counts (dict $light (add (index $counts $light) 1)) -}}
+  {{- $rows = $rows | append (dict
+    "name" .name
+    "language" .language
+    "light" $light
+    "total" $total
+    "translated" $translated
+    "verified" $verified
+    "percentage" (cond (gt $total 0) (int (math.Floor (div (mul $translated 100.0) (math.Max $total 1)))) 0)
+    "origin" $origin
+    "people" ($people | uniq | sort)
+  ) -}}
+{{- end -}}
+{{- if $rows }}
+<p>{{ len $rows }} languages besides English: {{ range $index, $light := slice "green" "yellow" "red" }}{{ if $index }}, {{ end }}<span aria-hidden="true">{{ index $icons $light }}</span> {{ index $counts $light }} {{ index $labels $light | lower }}{{ end }}.</p>
+{{- /* The table markup is the stacked form of _markup/render-table.html. */ -}}
+<div class="docs-table-scroll docs-table-stack overflow-auto mv3" role="region" aria-label="Table: translation status of each language" tabindex="0">
+  <table class="w-100 collapse f6 lh-copy" role="table">
+    <thead role="rowgroup">
+      <tr role="row">
+        {{- range $headers }}
+        <th scope="col" class="pa2 nowrap" role="columnheader">{{ . }}</th>
+        {{- end }}
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {{- range sort $rows "name" }}
+      <tr role="row">
+        <th scope="row" role="rowheader" class="pa2">{{ .name }} <code class="nowrap">{{ .language }}</code></th>
+        <td class="pa2" role="cell"><span class="docs-table-label" aria-hidden="true" data-pagefind-ignore>{{ index $headers 1 }}</span><span class="nowrap"><span aria-hidden="true">{{ index $icons .light }}</span> {{ index $labels .light }}</span></td>
+        <td class="pa2" role="cell"><span class="docs-table-label" aria-hidden="true" data-pagefind-ignore>{{ index $headers 2 }}</span><span class="nowrap">{{ .translated }} of {{ .total }} ({{ .percentage }}%)</span></td>
+        <td class="pa2" role="cell"><span class="docs-table-label" aria-hidden="true" data-pagefind-ignore>{{ index $headers 3 }}</span>
+          {{- $parts := slice (printf "%d person" .origin.human) (printf "%d AI" .origin.ai) -}}
+          {{- with .origin.unknown }}{{ $parts = $parts | append (printf "%d unknown" .) }}{{ end -}}
+          {{- delimit $parts ", " -}}
+        </td>
+        <td class="pa2" role="cell"><span class="docs-table-label" aria-hidden="true" data-pagefind-ignore>{{ index $headers 4 }}</span><span class="nowrap">{{ .verified }} of {{ .total }}</span></td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</div>
+<p>People who translated or checked texts, or ran a translation tool:</p>
+<ul>
+  {{- range sort $rows "name" }}
+  <li>{{ .name }}: {{ range $index, $login := .people }}{{ if $index }}, {{ end }}<a href="https://github.com/{{ $login }}">{{ $login }}</a>{{ end }}</li>
+  {{- end }}
+</ul>
+{{- else }}
+<p>The theme version of this site does not contain translation records.</p>
+{{- end }}

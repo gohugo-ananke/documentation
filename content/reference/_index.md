@@ -15,6 +15,7 @@ Use reference material to check a name, type, default, supported version, or tem
 * [Social network reference](/configuration/social-networks-reference/): built-in networks and network definitions.
 * [SEO metadata](/configuration/seo/).
 * [Front matter](/content/frontmatter/) and [summary and reading-time settings](/content/summaries-and-reading-time/).
+* [Translation status](/help/translations/): languages of the interface texts, and how complete they are.
 * [Colour and typeface classes](/customisation/colours/), [header layout settings](/customisation/header/), and [page header behaviour](/customisation/hero-section/).
 
 ## Shortcodes
