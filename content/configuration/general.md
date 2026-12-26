@@ -99,6 +99,43 @@ For each date, Ananke uses the first boolean setting in this order:
 
 Page settings include values inherited through `cascade`. A page's own `ananke` map takes priority over the cascaded map, as explained below. Pages without a date never show one, even when a setting is `true`.
 
+## Show the modification date
+
+{{< since "2.26.0" >}}
+
+Ananke can show the modification date after the date on single pages, for example "January 15, 2024 - Updated March 20, 2024". This is off by default. To turn it on for all pages, set `ananke.pages.show_lastmod` to `true`:
+
+```toml
+# config/_default/params.toml
+
+[ananke.pages]
+show_lastmod = true
+```
+
+Set the modification date with `lastmod` in the front matter of a page:
+
+```yaml
+---
+title: My post
+date: 2024-01-15
+lastmod: 2024-03-20
+---
+```
+
+Ananke shows the modification date only if it is on a later day than the date of the page. Summary cards do not show it, and neither do pages that use the `page` layout. The [date format](#localize-date-format) applies to both dates.
+
+You can override the site setting for one page with front matter, or for a section with `cascade`:
+
+```yaml
+ananke:
+  show_lastmod: false
+```
+
+The setting is independent of `show_single_date` and `show_date`. If you hide the date, the modification date stays visible.
+
+> [!NOTE]
+> With `enableGitInfo = true`, Hugo uses the date of the last Git commit of a page before the `lastmod` value in its front matter. A small correction then also counts as an update. To change this order, see [Configure dates](https://gohugo.io/configuration/front-matter/#dates) in the Hugo documentation.
+
 ## Show or hide section titles on summary cards
 
 Ananke shows the title of the section above the post title on compact summary cards on list pages. You can hide the section title on all cards by setting `ananke.pages.show_section_title` to `false`.
