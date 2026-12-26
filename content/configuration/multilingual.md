@@ -76,7 +76,7 @@ If a page is not translated into the current language, Hugo does not invent one
 — that page simply does not exist in that language, and the language switcher
 only offers languages where a translation is present.
 
-Interface strings (button labels, "read more", and so on) do fall back: if a string is missing in the active language, Hugo uses the string of the default content language.
+Interface strings (button labels, "read more", and so on) do fall back: if a string is missing in the active language, Hugo uses the string of the default content language. The [translation status](/help/translations/) shows which languages are complete.
 
 ## Translating menus
 
