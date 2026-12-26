@@ -36,6 +36,8 @@ These options are under `[params.ananke]`.
 | Option | Type | Default | Set in | Description |
 | --- | --- | --- | --- | --- |
 | `params.ananke.home.content_alignment` | String | `"center"` | Site | Alignment of the homepage introduction on large screens: `left`, `center`, or `right`. See [Homepage](/configuration/homepage/). |
+| `params.ananke.home.order_by` | String | `"weight"` | Site, homepage | Field that sorts the recent posts: `weight` (Hugo's default order), `date`, `publishdate`, `lastmod`, or `title`. From Ananke v2.28.0. See [Homepage](/configuration/homepage/#order-of-the-posts). |
+| `params.ananke.home.order_direction` | String | Empty: `desc` for dates, `asc` for `weight` and `title` | Site, homepage | Direction of the order: `asc` or `desc`. From Ananke v2.28.0. See [Homepage](/configuration/homepage/#order-of-the-posts). |
 | `params.recent_posts_number` | Integer | `3` | Site, homepage | Number of recent post cards. The homepage also links up to four more posts. See [Homepage](/configuration/homepage/#how-many-posts-appear). |
 | `params.mainSections` | List of strings | Hugo's main sections | Site | Sections that supply recent posts. Hugo uses the section with the most pages when you do not set a value. See [Homepage](/configuration/homepage/). |
 
