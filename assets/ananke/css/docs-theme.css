@@ -147,8 +147,7 @@ header nav img {
     min-width: 0;
     width: 100%;
     position: relative;
-    /* Keep the results above the theme's social links (`z-999`). */
-    z-index: 1000;
+    z-index: 10;
     --pf-font: var(--font-inter-variable);
     --pf-text: var(--docs-text);
     --pf-text-secondary: var(--docs-text-secondary);
