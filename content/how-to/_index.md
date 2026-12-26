@@ -30,6 +30,7 @@ Use these guides when you have a specific result in mind. If you want a guided l
 ## Write and customise
 
 * [Add images](/content/images/) and [organise content with taxonomies](/content/taxonomies/).
+* [Offer RSS feeds for tags and authors](/content/rss-feeds/).
 * [Control summaries and reading time](/content/summaries-and-reading-time/) and [show a table of contents](/content/table-of-contents/).
 * [Add a contact form](/content/shortcodes/contact-form/) or [comments](/customisation/comments/).
 * [Add custom CSS](/customisation/custom-css/), [configure page headers](/customisation/hero-section/), or [override a partial](/customisation/overriding-partials/).

@@ -14,4 +14,5 @@ The pages in this section explain how to write pages and posts for an Ananke sit
 * **Control summaries, "read more" links, and reading time:** read [Summaries and reading time](/content/summaries-and-reading-time/) and [Authors and read more links](/content/general/).
 * **Show a table of contents:** read [Table of contents](/content/table-of-contents/).
 * **Group content with tags and categories:** read [Taxonomies](/content/taxonomies/).
+* **Offer feeds for tags and authors:** read [RSS feeds for tags and authors](/content/rss-feeds/).
 * **Add a contact form, an edit link, or a version badge:** read [Shortcodes](/content/shortcodes/).
