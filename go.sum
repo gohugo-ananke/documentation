@@ -20,3 +20,5 @@ github.com/gohugo-ananke/ananke/v2 v2.27.0 h1:Kj/ZDk8+OA1xibT46VDye+pH8D8WYO7jlt
 github.com/gohugo-ananke/ananke/v2 v2.27.0/go.mod h1:HLy3O8WIkY0EmkMryllP6ilZVvAWz1XsLnfYLuD7dvE=
 github.com/gohugo-ananke/ananke/v2 v2.28.0 h1:aeVbF0bK430wAcXyRuwsRQmWOkYA3nvmaXUFj5/b8/s=
 github.com/gohugo-ananke/ananke/v2 v2.28.0/go.mod h1:HLy3O8WIkY0EmkMryllP6ilZVvAWz1XsLnfYLuD7dvE=
+github.com/gohugo-ananke/ananke/v2 v2.29.0 h1:rdTlZEBsVMn9h6YlbWe5jMSBouOaIqRYOoOQrzJcy7Q=
+github.com/gohugo-ananke/ananke/v2 v2.29.0/go.mod h1:HLy3O8WIkY0EmkMryllP6ilZVvAWz1XsLnfYLuD7dvE=
