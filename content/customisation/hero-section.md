@@ -242,7 +242,31 @@ omit_header_text = true
 +++
 ```
 
-The individual-page article title remains below the banner. This parameter is false by default and is not read by the standard home/list header. Hiding home/list banner text requires a template customisation. Do not use an image of text as the only page title.
+The individual-page article title remains below the banner. `omit_header_text` is false by default and is not read by the standard home/list header. Hiding home/list banner text requires a template customisation. Do not use an image of text as the only page title.
+
+### Show the title only once
+
+{{< since "2.27.0" >}}
+
+By default, an individual page with an image shows its title twice: in the banner and above the article text. To show the title only in the banner, set `ananke.pages.show_title_below_image` to `false`:
+
+```toml
+# config/_default/params.toml
+
+[ananke.pages]
+show_title_below_image = false
+```
+
+You can override the site setting for one page with front matter, or for a section with `cascade`:
+
+```yaml
+ananke:
+  show_title_below_image: true
+```
+
+The banner title then becomes the main heading (`h1`) of the page. The article keeps its title if the banner does not show one: on pages without an image, with `omit_header_text = true`, or without `title` in [`ananke.header.content`](/customisation/header/).
+
+If your site has its own `layouts/_partials/hooks/header/title.html`, make sure that it renders an `h1` when the article title is hidden. If your site has its own `single.html`, that template decides whether the article shows the title.
 
 ## Accessibility
 
