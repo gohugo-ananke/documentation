@@ -80,6 +80,16 @@ load.
   not rely on it to convey information (see
   [Page headers → Accessibility](/customisation/hero-section/#accessibility)).
 
+## Credit an image
+
+For an image in the text of a page, use Hugo's `figure` shortcode. It shows the credit from `attr` below the image, and links it to `attrlink`:
+
+```go-html-template
+{{</* figure src="/images/harbour.jpg" alt="Boats in the harbour at sunrise" caption="The harbour." attr="Photo: Jane Doe" attrlink="https://example.com/jane" */>}}
+```
+
+For the header image, set `featured_image_credit` in the front matter. See [Credit the image](/customisation/hero-section/#credit-the-image).
+
 ## Common path mistakes
 
 * **Including `static` in the URL.** A file at `static/images/x.jpg` is
