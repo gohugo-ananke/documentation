@@ -10,47 +10,53 @@ A declared minimum is the requirement recorded by a theme release. A tested mini
 
 ## Tested compatibility
 
-Last execution: 2026-12-22T10:49:57.769Z. Release discovery: 2026-12-22T10:49:27.383Z. Latest stable Hugo in this snapshot: v0.172.4. Platform: linux/amd64.
+Last execution: 2026-12-26T08:02:59.680Z. Release discovery: 2026-12-26T08:02:57.239Z. Latest stable Hugo in this snapshot: v0.173.1. Platform: linux/amd64.
 
 | Ananke | Minimum tested Hugo | Maximum tested Hugo | Notes |
 | --- | --- | --- | --- |
-| [v2.25.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.25.0) | v0.158.0 | v0.172.4 (latest tested) | [1] [2] |
-| [v2.24.1](https://github.com/gohugo-ananke/ananke/releases/tag/v2.24.1) | v0.158.0 | v0.172.4 (latest tested) | [1] [2] |
-| [v2.24.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.24.0) | v0.158.0 | v0.172.4 (latest tested) | [1] [2] |
-| [v2.23.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.23.0) | v0.158.0 | v0.170.1 | [1] [2] [3] |
-| [v2.22.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.22.0) | v0.158.0 | v0.170.1 | [1] [2] |
-| [v2.21.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.21.0) | v0.158.0 | v0.170.1 | [1] [2] |
-| [v2.20.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.20.0) | v0.158.0 | v0.170.1 | [1] [2] |
-| [v2.19.2](https://github.com/gohugo-ananke/ananke/releases/tag/v2.19.2) | v0.158.0 | v0.170.1 | [1] [2] |
-| [v2.19.1](https://github.com/gohugo-ananke/ananke/releases/tag/v2.19.1) | v0.158.0 | v0.170.1 | [1] [2] |
-| [v2.19.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.19.0) | v0.158.0 | v0.170.1 | [1] [2] |
-| [v2.18.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.18.0) | v0.158.0 | v0.170.1 | [1] [2] |
-| [v2.17.1](https://github.com/gohugo-ananke/ananke/releases/tag/v2.17.1) | v0.158.0 | v0.170.1 | [1] [2] |
-| [v2.17.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.17.0) | v0.158.0 | v0.170.1 | [1] [2] |
-| [v2.16.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.16.0) | v0.158.0 | v0.170.1 | [1] [2] |
-| [v2.15.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.15.0) | v0.158.0 | v0.170.1 | [1] [2] [4] |
-| [v2.13.3](https://github.com/gohugo-ananke/ananke/releases/tag/v2.13.3) | v0.158.0 | v0.170.1 | [1] [2] [4] |
-| [v2.13.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.13.0) | v0.158.0 | v0.170.1 | [1] [2] [4] |
-| [v2.12.1](https://github.com/gohugo-ananke/ananke/releases/tag/v2.12.1) | v0.128.0 | v0.170.1 | [2] [5] [6] [7] |
-| [v2.12.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.12.0) | v0.128.0 | v0.170.1 | [2] [5] [6] [7] |
-| [v2.11.2](https://github.com/gohugo-ananke/ananke/releases/tag/v2.11.2) | v0.128.0 | v0.170.1 | [2] [5] [6] [7] |
-| [v2.11.1](https://github.com/gohugo-ananke/ananke/releases/tag/v2.11.1) | v0.128.0 | v0.170.1 | [2] [5] [6] [7] |
-| [v2.11.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.11.0) | v0.128.0 | v0.170.1 | [2] [5] [6] [7] |
-| [v2.10.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.10.0) | v0.128.0 | v0.135.0 | [2] [8] [9] |
+| [v2.27.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.27.0) | v0.160.0 | v0.173.1 (latest tested) | [1] [2] |
+| [v2.26.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.26.0) | v0.160.0 | v0.173.1 (latest tested) | [1] [2] |
+| [v2.25.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.25.0) | v0.158.0 | v0.173.1 (latest tested) | [1] [3] |
+| [v2.24.1](https://github.com/gohugo-ananke/ananke/releases/tag/v2.24.1) | v0.158.0 | v0.173.1 (latest tested) | [1] [3] |
+| [v2.24.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.24.0) | v0.158.0 | v0.173.1 (latest tested) | [1] [3] |
+| [v2.23.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.23.0) | v0.158.0 | v0.173.1 (latest tested) | [1] [3] [4] |
+| [v2.22.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.22.0) | v0.158.0 | v0.173.1 (latest tested) | [1] [3] [5] |
+| [v2.21.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.21.0) | v0.158.0 | v0.173.1 (latest tested) | [1] [3] [5] |
+| [v2.20.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.20.0) | v0.158.0 | v0.173.1 (latest tested) | [1] [3] [5] |
+| [v2.19.2](https://github.com/gohugo-ananke/ananke/releases/tag/v2.19.2) | v0.158.0 | v0.173.1 (latest tested) | [1] [3] [5] |
+| [v2.19.1](https://github.com/gohugo-ananke/ananke/releases/tag/v2.19.1) | v0.158.0 | v0.173.1 (latest tested) | [1] [3] [5] |
+| [v2.19.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.19.0) | v0.158.0 | v0.173.1 (latest tested) | [1] [3] [5] |
+| [v2.18.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.18.0) | v0.158.0 | v0.173.1 (latest tested) | [1] [3] [5] |
+| [v2.17.1](https://github.com/gohugo-ananke/ananke/releases/tag/v2.17.1) | v0.158.0 | v0.173.1 (latest tested) | [1] [3] [5] |
+| [v2.17.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.17.0) | v0.158.0 | v0.173.1 (latest tested) | [1] [3] [5] |
+| [v2.16.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.16.0) | v0.158.0 | v0.173.1 (latest tested) | [1] [3] [5] |
+| [v2.15.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.15.0) | v0.158.0 | v0.173.1 (latest tested) | [1] [3] [5] [6] |
+| [v2.13.3](https://github.com/gohugo-ananke/ananke/releases/tag/v2.13.3) | v0.158.0 | v0.173.1 (latest tested) | [1] [3] [5] [6] |
+| [v2.13.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.13.0) | v0.158.0 | v0.173.1 (latest tested) | [1] [3] [5] [6] |
+| [v2.12.1](https://github.com/gohugo-ananke/ananke/releases/tag/v2.12.1) | v0.128.0 | v0.170.1 | [3] [7] [8] [9] |
+| [v2.12.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.12.0) | v0.128.0 | v0.170.1 | [3] [7] [8] [9] |
+| [v2.11.2](https://github.com/gohugo-ananke/ananke/releases/tag/v2.11.2) | v0.128.0 | v0.170.1 | [3] [7] [8] [9] |
+| [v2.11.1](https://github.com/gohugo-ananke/ananke/releases/tag/v2.11.1) | v0.128.0 | v0.170.1 | [3] [7] [8] [9] |
+| [v2.11.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.11.0) | v0.128.0 | v0.170.1 | [3] [7] [8] [9] |
+| [v2.10.0](https://github.com/gohugo-ananke/ananke/releases/tag/v2.10.0) | v0.128.0 | v0.135.0 | [3] [10] [11] |
 
 <!-- markdownlint-disable MD033 -->
 <div class="docs-footnotes">
 <p><sup>1</sup> Declared minimum Hugo version: 0.160.0.</p>
-<p><sup>2</sup> Builds with warnings.</p>
-<p><sup>3</sup> No test result between v0.159.0 and v0.159.2, and between v0.160.1 and v0.168.0.</p>
-<p><sup>4</sup> Requires Hugo Extended for v0.158.0 to v0.169.0.</p>
-<p><sup>5</sup> Declared minimum Hugo version: 0.128.0.</p>
-<p><sup>6</sup> Requires Hugo Extended for v0.128.0 to v0.169.0.</p>
-<p><sup>7</sup> No test result between v0.139.4 and v0.140.0.</p>
-<p><sup>8</sup> Declared minimum Hugo version: 0.84.0.</p>
-<p><sup>9</sup> Requires Hugo Extended for v0.128.0 to v0.135.0.</p>
+<p><sup>2</sup> No test result between v0.162.1 and v0.171.0.</p>
+<p><sup>3</sup> Builds with warnings.</p>
+<p><sup>4</sup> No test result between v0.159.0 and v0.159.2, and between v0.160.1 and v0.168.0, and between v0.170.1 and v0.173.0.</p>
+<p><sup>5</sup> No test result between v0.170.1 and v0.173.0.</p>
+<p><sup>6</sup> Requires Hugo Extended for v0.158.0 to v0.169.0.</p>
+<p><sup>7</sup> Declared minimum Hugo version: 0.128.0.</p>
+<p><sup>8</sup> Requires Hugo Extended for v0.128.0 to v0.169.0.</p>
+<p><sup>9</sup> No test result between v0.139.4 and v0.140.0.</p>
+<p><sup>10</sup> Declared minimum Hugo version: 0.84.0.</p>
+<p><sup>11</sup> Requires Hugo Extended for v0.128.0 to v0.135.0.</p>
 </div>
 <!-- markdownlint-enable MD033 -->
+
+Hugo v0.173.0 and v0.173.1 failed to build Ananke v2.10.0 through v2.12.1 in this audit. Those releases use language settings or template methods that Hugo removed. If you use one of these Ananke releases, choose a passing Hugo version from the table or update Ananke.
 
 ## How the testing works
 
