@@ -123,6 +123,17 @@ header nav img {
     height: auto;
 }
 
+/* The theme leaves only 0.25rem between the icons. */
+header nav .ananke-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+header nav .ananke-social-link {
+    margin: 0;
+}
+
 .ananke-docs-footer-logo {
     display: block;
     width: 10rem;
