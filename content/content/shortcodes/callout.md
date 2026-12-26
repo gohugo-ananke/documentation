@@ -1,6 +1,6 @@
 ---
 title: Callout
-description: "Reference for the callout shortcode, which shows a note, tip, or warning in a highlighted box."
+description: "Reference for the callout shortcode, which shows a note, tip, or warning in a highlighted box, and for Markdown alerts."
 date: 2026-12-26T08:00:00+07:00
 weight: 50
 since: "2.28.0"
@@ -8,7 +8,7 @@ since: "2.28.0"
 
 {{< since >}}
 
-The `callout` shortcode shows a note, tip, important point, warning, or danger in a highlighted box. It uses only HTML and CSS, without JavaScript.
+The `callout` shortcode shows a note, tip, important point, warning, or danger in a highlighted box. It uses only HTML and CSS, without JavaScript. You can also write a callout as a [Markdown alert](#markdown-alerts).
 
 ## Syntax
 
@@ -24,7 +24,7 @@ Use positional or named arguments; Hugo stops the build if one call mixes both. 
 
 | Argument | Position | Required | Type | Default | Description |
 | --- | --- | --- | --- | --- | --- |
-| `type` | `0` | No | String | `note` | `note`, `tip`, `important`, `warning`, or `danger`. |
+| `type` | `0` | No | String | `note` | `note`, `tip`, `important`, `warning`, `caution`, or `danger`. |
 | `title` | `1` | No | String | The translated name of the type | Title of the box. It is plain text, without Markdown. |
 
 ## Types
@@ -35,6 +35,7 @@ Use positional or named arguments; Hugo stops the build if one call mixes both. 
 | `tip` | A better or faster way to do something |
 | `important` | Information that the reader needs to succeed |
 | `warning` | A problem that can occur if the reader does not take care |
+| `caution` | A risk or a bad result of an action. It looks like `danger`. |
 | `danger` | A risk of damage, for example lost data |
 
 ## Examples
@@ -57,6 +58,23 @@ Download these items first:
 * your **photos**
 {{</* /callout */>}}
 ```
+
+## Markdown alerts
+
+The theme also shows Markdown alerts as callouts. This is the same syntax as on GitHub, so the text looks good in both places:
+
+```markdown
+> [!WARNING]
+> You cannot get your data back after this step.
+```
+
+* **Types:** `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, and `CAUTION`, as on GitHub, and `DANGER`. Any other type, for example `[!INFO]`, looks like a note and shows its own name.
+* **Title:** add it after the type, for example `> [!WARNING] Before you start`. The title can contain Markdown. GitHub does not support titles and shows such an alert as a normal quote.
+* **Fold signs:** the signs `+` and `-` after the type have no effect. A callout is always open.
+
+Other quotes do not change. Before Ananke v2.28.0, the theme showed alerts as quotes with the text `[!WARNING]`.
+
+If your site has its own `layouts/_markup/render-blockquote.html`, Hugo uses your template and not the one from the theme. To use the callouts of the theme, remove your template.
 
 ## Shortcodes in a callout
 
@@ -92,6 +110,7 @@ The classes are `ananke-callout` for all callouts, and `ananke-callout-<type>` f
 | `calloutTip` | `Tip` |
 | `calloutImportant` | `Important` |
 | `calloutWarning` | `Warning` |
+| `calloutCaution` | `Caution` |
 | `calloutDanger` | `Danger` |
 
 To change a name, override the string in your project's `i18n/<language>.toml`. See [Overriding theme interface strings](/configuration/multilingual/#overriding-theme-interface-strings).

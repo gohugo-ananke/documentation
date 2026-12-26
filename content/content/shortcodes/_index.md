@@ -15,7 +15,7 @@ lists what it does, its parameters, and an example.
 * **Purpose:** show a note, tip, important point, warning, or danger in a highlighted box. From Ananke v2.28.0.
 * **Syntax:** `{{</* callout "TYPE" "TITLE" */>}}Text{{</* /callout */>}}`
 * **Parameters:**
-  * `type` (optional) — `note` (default), `tip`, `important`, `warning`, or `danger`.
+  * `type` (optional) — `note` (default), `tip`, `important`, `warning`, `caution`, or `danger`.
   * `title` (optional) — replaces the default title.
 * **Output:** a box with an icon, a title, and your Markdown text.
 * **Example:**
@@ -26,7 +26,7 @@ lists what it does, its parameters, and an example.
 
 * **Common mistakes:** forgetting the closing tag (Hugo stops the build).
 
-See the [Callout](/content/shortcodes/callout/) page for all arguments, colours, and accessibility notes.
+You can also write a callout as a Markdown alert, for example `> [!NOTE]`. See the [Callout](/content/shortcodes/callout/) page for all arguments, colours, and accessibility notes.
 
 ## edit-page
 
