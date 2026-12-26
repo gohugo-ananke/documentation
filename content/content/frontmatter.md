@@ -30,6 +30,7 @@ Hugo reads these keys itself; the table says how Ananke uses them. Hugo's [front
 | Key | Type | Default | Effect |
 | --- | --- | --- | --- |
 | `featured_image` | String | None | The header image: a page resource, a file in `assets/`, or a URL. See [Page headers](/customisation/hero-section/). |
+| `featured_image_credit` | String | None | Markdown text with the credit for the header image. From Ananke v2.27.0. See [Credit the image](/customisation/hero-section/#credit-the-image). |
 | `images` | List of strings | None | Social preview images. The first one is also the header image when `featured_image` is not set. See [SEO](/configuration/seo/). |
 | `featured_image_class` | String | `"cover bg-center"` | Classes of the header with an image, on single pages. |
 | `cover_dimming_class` | String | `"bg-black-60"` | The overlay on the header image, on single pages. |

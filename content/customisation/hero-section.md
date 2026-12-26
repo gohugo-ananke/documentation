@@ -268,6 +268,26 @@ The banner title then becomes the main heading (`h1`) of the page. The article k
 
 If your site has its own `layouts/_partials/hooks/header/title.html`, make sure that it renders an `h1` when the article title is hidden. If your site has its own `single.html`, that template decides whether the article shows the title.
 
+## Credit the image
+
+{{< since "2.27.0" >}}
+
+Many licences, for example Creative Commons licences, require that you name the creator of an image. Set `featured_image_credit` next to the image to show a credit at the bottom of the header:
+
+```yaml
+---
+title: The harbour
+featured_image: /images/harbour.jpg
+featured_image_credit: "Photo: [Jane Doe](https://example.com/jane), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
+---
+```
+
+The value is Markdown and is empty by default. It works on the homepage, on list pages, and on individual pages, and it stays visible with `omit_header_text = true`. A page without a header image does not show it. Image cards on list pages do not show it either.
+
+If you set the image for a section with `cascade`, set the credit in the same `cascade`. A page in that section with its own image also needs its own credit, or `featured_image_credit: ""`. Otherwise, it shows the credit of the section image.
+
+For images in the text of a page, see [Credit an image](/content/images/#credit-an-image).
+
 ## Accessibility
 
 Header backgrounds are decorative CSS images and have no image alternative text. If an image conveys information, include it in the article with a useful alternative description or caption. See [Images](/content/images/).
