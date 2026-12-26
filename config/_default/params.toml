@@ -51,7 +51,7 @@ branch = "development"
 show_date = false
 
 [ananke.social.follow]
-networks = ["mastodon", "bluesky"]
+networks = ["mastodon", "bluesky", "discord"]
 
 [ananke.social.mastodon]
 profilelink = "https://mastodon.social/@ananke_theme"
@@ -59,6 +59,16 @@ username = "ananke_theme"
 
 [ananke.social.bluesky]
 username = "ananke-theme.bsky.social"
+
+[ananke.social.discord]
+profilelink = "https://discord.gg/MykHvyU5P3"
+
+# The theme ships the Discord icon, but no network setup.
+[ananke.social.networks.discord]
+slug = "discord"
+label = "Discord"
+color = "#5865f2"
+icon = "discord"
 
 [ananke.hooks]
 verbosity = "debug" # debug, info, warning, error
