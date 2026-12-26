@@ -10,6 +10,24 @@ Shortcodes are small snippets you place in your Markdown content to render
 something the theme provides. Ananke ships the following shortcodes. Each entry
 lists what it does, its parameters, and an example.
 
+## callout
+
+* **Purpose:** show a note, tip, important point, warning, or danger in a highlighted box. From Ananke v2.28.0.
+* **Syntax:** `{{</* callout "TYPE" "TITLE" */>}}Text{{</* /callout */>}}`
+* **Parameters:**
+  * `type` (optional) — `note` (default), `tip`, `important`, `warning`, `caution`, or `danger`.
+  * `title` (optional) — replaces the default title.
+* **Output:** a box with an icon, a title, and your Markdown text.
+* **Example:**
+
+  ```go-html-template
+  {{</* callout "tip" */>}}Save your work before you continue.{{</* /callout */>}}
+  ```
+
+* **Common mistakes:** forgetting the closing tag (Hugo stops the build).
+
+You can also write a callout as a Markdown alert, for example `> [!NOTE]`. See the [Callout](/content/shortcodes/callout/) page for all arguments, colours, and accessibility notes.
+
 ## edit-page
 
 * **Purpose:** render an "Improve this page on GitHub" link to edit the current
