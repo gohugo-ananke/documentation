@@ -36,7 +36,7 @@ These wrap the main structural regions of the page (`layouts/baseof.html`).
 
 | Hook | Where it fires | Typical use |
 | --- | --- | --- |
-| `header-before` | Immediately before the site header | Announcement bars, cookie notices |
+| `header-before` | Immediately before the site header | Announcement bars, cookie notices. See also [Add a cookie consent dialogue](/how-to/cookie-consent/). |
 | `header-after` | Immediately after the site header | Secondary navigation, breadcrumbs |
 | `main-before` | Start of `<main>`, before the page content block | Hero add-ons, page-level notices |
 | `main-after` | End of `<main>`, after the page content block | Related-content blocks, calls to action |

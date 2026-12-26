@@ -73,3 +73,5 @@ such as `respectDoNotTrack` for Google Analytics:
 [privacy.googleAnalytics]
 respectDoNotTrack = true
 ```
+
+The script loads immediately, without a question to the visitor. If you need consent first, [add a cookie consent dialogue](/how-to/cookie-consent/).
