@@ -5,6 +5,9 @@ title = "Ananke Documentation"
 # The gohugo-ananke.github.io repository manages the root site's robots.txt.
 enableRobotsTXT = false
 
+# disable tags and categories
+disableKinds = ['taxonomy', 'term']
+
 # Keep this filename stable: the root site's sitemap index links to it.
 [sitemap]
 filename = "sitemap.xml"
